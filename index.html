@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es-PE"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sosta cafetería</title>
+<meta name="description" content="Sosta, cafetería en Los Olivos, Lima: café, rosquitas y combos al costado de la César Vallejo. Mira la carta, arma tu pedido y separa tu mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&family=Oleo+Script&display=swap">
+<style>
+:root{color-scheme:light;--verde:#1f4638;--verde2:#16352a;--crema:#fff8ea;--mosta:#f3ab2f;--rojo:#b23a16;--tinta:#1d2a24;--sala:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--crema);color:var(--tinta);font:17px/1.5 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Oleo Script',Gabarito,cursive;font-weight:400;line-height:1.08;text-wrap:balance}h2{font-size:clamp(38px,5.2vw,58px)}h3{font-size:21px;line-height:1.2}
+img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--rojo);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s}
+.b:active{transform:scale(.96)}.b.l{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}:focus-visible{outline:3px solid var(--mosta);outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:10px var(--sala);background:var(--crema);height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:var(--verde);text-decoration:none;margin-right:auto}.marca svg{width:40px;height:40px}
+header nav{display:flex;gap:24px}header nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 0}header nav a:hover{color:var(--rojo)}
+.cb{position:relative;min-height:44px;padding:0 18px;background:var(--verde)}.cb i,.abajo i{font-style:normal;background:var(--mosta);color:var(--tinta);border-radius:99px;min-width:24px;height:24px;padding:0 6px;display:inline-grid;place-items:center;font-size:14px;font-weight:800}
+.salta{animation:salta .5s}@keyframes salta{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}}
+.abajo{display:none}
+@media(max-width:760px){header{height:56px}header nav,.cb{display:none}html{scroll-padding-top:56px}body{padding-bottom:64px}
+ .abajo{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:20;background:var(--verde);color:#fff}.abajo a,.abajo button{display:grid;place-items:center;align-content:center;gap:2px;min-height:64px;background:none;border:0;color:#fff;text-decoration:none;font-size:14px;font-weight:500;position:relative}.abajo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.abajo i{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;font-size:13px}}
+</style>
+<header><a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#b23a16"/><path d="M10 18h16c0 7-3 10-8 10s-8-3-8-10z" fill="#fff8ea"/><path d="M26 19.500c5-.5 5 6 0 5.500M10.500 31h16M14.500 14c-1.500-2 1.500-3 0-5M18.500 14c-1.500-2 1.500-3 0-5M22.500 14c-1.500-2 1.500-3 0-5" fill="none" stroke="#fff8ea" stroke-width="1.900" stroke-linecap="round"/></svg>Sosta</a>
+<nav aria-label="Principal"><a href="#promos">Combos</a><a href="#carta">Carta</a><a href="#reservar">Reservar</a><a href="#llegar">Cómo llegar</a></nav>
+<button class="b cb" type="button" data-carro>Tu pedido <i data-n>0</i></button></header>
+
+<style>
+#inicio{height:460vh;position:relative}
+.esc{position:sticky;top:0;height:100vh;height:100svh;padding-top:64px;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e8c08a}
+.cine{position:relative;overflow:hidden}.cine canvas,.cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guion{background:var(--verde);color:var(--crema);display:grid;padding:clamp(18px,3vh,34px) var(--sala);min-height:clamp(200px,30vh,280px);align-items:center;position:relative}
+.guion>div{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:center;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .35s,transform .5s,visibility 0s .35s}.guion>.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.guion h1,.guion h2{font-size:clamp(36px,5.4vw,66px)}.guion p{font-size:clamp(17px,1.500vw,20px);max-width:54ch;grid-column:1}.guion .ac{grid-column:2;grid-row:1/3;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.est{position:absolute;left:var(--sala);top:18px;background:var(--crema);border-radius:99px;padding:7px 16px 7px 34px;font-weight:500;font-size:15px;z-index:2}.est::before{content:"";position:absolute;left:15px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#2f9a5c}.est.no::before{background:var(--rojo)}
+.av{position:absolute;left:0;bottom:0;height:5px;background:var(--mosta);width:100%;transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:760px){.esc{padding:56px 0 64px}.guion{min-height:236px;padding-block:18px}.guion>div{grid-template-columns:minmax(0,1fr)}.guion .ac{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:8px}.guion .b{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){#inicio{height:auto}}
+</style>
+<section id="inicio" aria-label="Inicio"><div class="esc">
+ <div class="cine"><img id="poster" alt="Fachada de Sosta con su letrero verde, la rejita abierta y mesas en la vereda" fetchpriority="high"><canvas id="cine" aria-hidden="true"></canvas><span class="est" data-est></span></div>
+ <div class="guion">
+  <div class="on"><h1>Haz una pausa en Sosta</h1><p>Café, rosquitas y un lugar tranquilo al costado de la César Vallejo, en Los Olivos.</p><span class="ac"><a class="b" href="#carta">Ver la carta</a><a class="b l" href="#llegar">Cómo llegar</a></span></div>
+  <div><h2>Pasa, la rejita está abierta</h2><p>Te esperamos todos los días, de 8 a. m. a 10 p. m.</p></div>
+  <div><h2>Lo preparamos cuando lo pides</h2><p>Café recién pasado y algo rico de la vitrina.</p></div>
+  <div><h2>Te lo llevamos a la mesa</h2><p>Tú solo siéntate, estudia o conversa.</p></div>
+  <div><h2>¿Empezamos con el clásico?</h2><p>Americano y 3 rosquitas por S/ 11. Por separado cuestan S/ 13.</p><span class="ac"><button class="b" type="button" data-mas="c_clasico">Agregar combo</button><a class="b l" href="#carta">Ver la carta</a></span></div>
+  <span class="av"></span></div>
+</div></section>
+
+<style>
+#promos iframe{display:block;width:100%;height:min(88vh,680px);border:0;background:var(--mosta)}
+</style>
+<section id="promos" aria-label="Combos"><iframe src="promo.html" title="Combos en 3D: Clásico y Dulce tarde" loading="lazy"></iframe></section>
+
+<style>
+.sec{padding:clamp(44px,6vw,84px) var(--sala)}.sec>.in{max-width:1240px;margin:auto}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:64px;z-index:5;background:var(--crema);padding:14px 0;margin-top:14px;scrollbar-width:none}.tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#f1e4c8;font-weight:500}.tabs [aria-pressed=true]{background:var(--verde);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:10px}
+.gr article{display:grid;grid-template-rows:auto 1fr;border-radius:22px;overflow:hidden;background:#fff}
+.foto{border:0;padding:0;aspect-ratio:1/.86;display:grid;place-items:center;background:var(--f);overflow:hidden;perspective:700px}
+.pz{width:84%;aspect-ratio:1;position:relative;transition:transform .5s cubic-bezier(.2,1.400,.4,1)}.pz img,.pz b{position:absolute;inset:0;width:100%;height:100%}.pz b{background-size:1600% 100%;opacity:0}
+.gira .pz b{opacity:1;animation:giro 1.200s steps(16) both}.gira .pz img{opacity:0}@keyframes giro{to{background-position-x:106.6667%}}
+.co .pz{width:100%}.foto:hover .pz{transform:translateY(-6px) scale(1.05)}
+.tx{padding:14px 18px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:4px}.tx p{font-size:17px;line-height:1.35}.tx .pie{display:flex;justify-content:space-between;align-items:center;margin-top:10px;min-height:46px}.pr{font-size:24px;font-weight:800}.pr s{font-size:16px;font-weight:400;margin-left:6px}
+.tx .b{min-height:44px;padding:0 18px;background:var(--verde)}
+.st{display:inline-flex;align-items:center;border-radius:99px;background:var(--verde);color:#fff}.st button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:22px;border-radius:50%}.st output{min-width:22px;text-align:center;font-weight:800}
+@media(max-width:760px){.tabs{top:56px;margin-inline:calc(var(--sala)*-1);padding-inline:var(--sala)}.gr{gap:12px}.gr article{grid-template:auto/42% 1fr}.foto{aspect-ratio:auto;height:100%}.pz{width:100%}.tx{padding:14px}.gr .co{grid-template:auto auto/1fr}.co .foto{aspect-ratio:1/.62}.co .pz{width:66%}}
+.vuela{position:fixed;z-index:60;pointer-events:none;width:180px;height:180px;left:0;top:0}.vuela b{position:absolute;inset:0;background-size:1600% 100%;background-repeat:no-repeat}
+</style>
+<section class="sec" id="carta"><div class="in"><h2>¿Qué se te antoja?</h2><p>Toca un producto para verlo girar.</p>
+<div class="tabs" role="group" aria-label="Categorías"></div><div class="gr" aria-live="polite"></div></div></section>
+
+<style>
+#reservar{background:var(--mosta);padding-bottom:0;padding-top:clamp(44px,6vw,72px)}#reservar .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:20px 56px;align-items:end}
+#reservar form,#rok{padding-bottom:clamp(36px,5vw,72px);align-self:center}#reservar img{width:100%;height:auto;max-width:520px;justify-self:center}
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.cs .t{grid-column:1/-1}label,legend{font-weight:500;display:grid;gap:5px;padding:0}
+input,select{width:100%;min-height:48px;border:2px solid var(--tinta);border-radius:12px;background:#fff;padding:0 14px}fieldset{border:0;padding:0;margin:0}
+.hs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.hs label{position:relative;display:block}.hs input{position:absolute;opacity:0;inset:0;min-height:0}.hs span{display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:12px;background:#ffd98f;font-size:16px}.hs input:checked+span{background:var(--verde);color:#fff}.hs input:disabled+span{opacity:.45;text-decoration:line-through}.hs input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
+@media(max-width:760px){#reservar .in{grid-template-columns:minmax(0,1fr)}#reservar form{padding-bottom:0}#reservar img{max-width:330px}}
+</style>
+<section class="sec" id="reservar"><div class="in">
+<form id="fr"><h2>Separa tu mesa</h2><p>Para estudiar, conversar o celebrar. Guardamos tu mesa 15 minutos.</p><div class="cs">
+<label>Día<input id="rd" type="date" required></label><label>Personas<select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<fieldset class="t"><legend>Hora</legend><div class="hs" id="rh"></div></fieldset>
+<label>Nombre<input id="rn" autocomplete="given-name" required maxlength="40"></label><label>Celular<input id="rc" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 dígitos" pattern="9[0-9]{8}" title="9 dígitos, empieza con 9" required></label>
+<button class="b t">Reservar mesa</button></div></form>
+<div id="rok" hidden tabindex="-1"><h2></h2><p style="margin:12px 0 20px;font-size:20px"></p><button class="b l" type="button">Hacer otra reserva</button></div>
+<img src="img/gente.webp" width="760" height="798" loading="lazy" alt="Mesera y mesero de Sosta con camisa blanca, corbatín y mandil verde, llevando café y rosquitas">
+</div></section>
+
+<style>
+#llegar{--c:#bfe0e6;--k:var(--tinta);background:var(--c);color:var(--k);transition:background-color .9s,color .6s;position:relative;overflow:hidden}#llegar.n{--c:#141d38;--k:#fff4dd}
+.cab{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:end;justify-content:space-between}.cab p{max-width:46ch;margin-top:8px}
+.dn{display:flex;border-radius:99px;box-shadow:inset 0 0 0 2px currentColor;padding:4px}.dn button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:500}.dn [aria-pressed=true]{background:var(--mosta);color:var(--tinta)}
+.d3{position:relative;transition:transform .25s ease-out;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.d3 img{width:100%;height:auto;transition:opacity .9s}.d3 img+img{position:absolute;inset:0;opacity:0}.n .d3 img+img{opacity:1}.n .d3 img:first-child{opacity:0}
+.mapa{margin:18px calc(50% - 50vw) 0;max-width:none}.mapa .d3{width:100%}
+.pin{position:absolute;translate:-50% -100%;background:var(--crema);color:var(--tinta);border-radius:12px;padding:5px 12px;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap}.pin::after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:var(--crema);translate:-50% -1px}.pin.s{background:var(--rojo);color:#fff;font-size:18px;animation:flota 2.200s ease-in-out infinite}.pin.s::after{border-top-color:var(--rojo)}@keyframes flota{50%{transform:translateY(-7px)}}
+.ruta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:26px;padding:0;list-style:none;counter-reset:a}.ruta li{counter-increment:a;border-top:3px solid currentColor;padding-top:12px}.ruta li::before{content:counter(a);font-size:34px;font-weight:800;line-height:1;display:block;margin-bottom:4px}
+.dia{margin-top:36px}.dia div{position:relative;height:18px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent);margin:48px 0 8px}.dia div::before{content:"";position:absolute;inset:0 8.333% 0 33.333%;background:var(--mosta);border-radius:99px}.dia b{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--rojo);border:3px solid #fff;translate:-50% -50%}.dia em{position:absolute;bottom:26px;font-style:normal;font-weight:700;white-space:nowrap;translate:-50% 0}.dia p{display:flex;justify-content:space-between;position:relative;height:24px;font-size:15px}.dia p span{position:absolute;white-space:nowrap;translate:-50% 0}
+.aden{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-top:44px}.aden p{margin:12px 0 20px}.bs{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.mapa{overflow:hidden}.mapa .d3{width:168%;margin-left:-44%}.pin.u{left:43%!important}.ruta,.aden{grid-template-columns:minmax(0,1fr)}.pin{font-size:15px;padding:4px 10px}}
+footer{background:var(--verde2);color:var(--crema);padding:44px var(--sala)}footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}footer a,footer button{color:inherit;background:none;border:0;padding:8px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;display:block}footer h3{margin-bottom:6px}.pt{grid-column:1/-1;font-size:15px}
+</style>
+<section class="sec" id="llegar"><div class="in">
+<div class="cab"><div><h2>Al costado de la César Vallejo</h2><p>Av. Alfredo Mendiola, Los Olivos. Busca el letrero verde con la tacita.</p></div><div class="dn" role="group" aria-label="Luz del mapa"><button type="button" data-luz="a">Ahora</button><button type="button" data-luz="d">Día</button><button type="button" data-luz="n">Noche</button></div></div>
+<div class="mapa"><div class="d3"><img src="img/mapa-d.webp" width="1500" height="1080" loading="lazy" alt="Mapa en 3D: la universidad sobre la avenida y Sosta a su costado"><img src="img/mapa-n.webp" width="1500" height="1080" loading="lazy" alt=""><span class="pin s" style="left:56.1%;top:49.6%">Sosta</span><span class="pin u" style="left:31.9%;top:max(9.0%,14%)">Universidad César Vallejo</span></div></div>
+<ol class="ruta"><li><h3>Sal por la puerta principal</h3><p>La universidad está en Av. Alfredo Mendiola 6232.</p></li><li><h3>Camina por la misma vereda</h3><p>No tienes que cruzar la avenida.</p></li><li><h3>Busca el letrero verde</h3><p>Si ves la rejita abierta, llegaste.</p></li></ol>
+<p style="margin-top:14px;font-size:15px">Mapa referencial, sin escala. Falta confirmar el número exacto y el lado de la puerta.</p>
+<div class="bs" style="margin-top:18px"><a class="b" href="https://www.google.com/maps/search/?api=1&query=Universidad+C%C3%A9sar+Vallejo+Av.+Alfredo+Mendiola+6232+Los+Olivos" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="b l" href="https://waze.com/ul?q=Universidad%20C%C3%A9sar%20Vallejo%20Los%20Olivos" target="_blank" rel="noopener">Abrir en Waze</a></div>
+<div class="aden"><div class="d3"><img src="img/local-d.webp" width="1300" height="1040" loading="lazy" alt="Sosta por dentro: barra, vitrina con rosquitas, mesas y rejita abierta"><img src="img/local-n.webp" width="1300" height="1040" loading="lazy" alt=""></div><div><h2>Así es Sosta</h2><p>Sosta significa pausa en italiano. Eso queremos darte entre clase y clase.</p><a class="b" href="#reservar">Reservar mesa</a></div></div>
+<div class="dia"><h3 data-est></h3><div><b></b><em></em></div><p><span style="left:33.333%">8 a. m.</span><span style="left:91.667%">10 p. m.</span></p></div>
+</div></section>
+<footer><div class="in"><div><h3>Sosta</h3><p>Todos los días, de 8 a. m. a 10 p. m.<br>Av. Alfredo Mendiola, Los Olivos, Lima</p></div><div><h3>Atajos</h3><a href="#carta">Carta</a><a href="#reservar">Reservar mesa</a></div><div><h3>Información</h3><button type="button" data-leg="Libro de Reclamaciones|Aquí irá el formulario virtual con los datos que pide Indecopi. Debe estar activo antes de abrir la web al público.">Libro de Reclamaciones</button><button type="button" data-leg="Privacidad|Aquí irá cómo se usan el nombre y el celular que deja cada cliente.">Privacidad</button></div><p class="pt">Prototipo: los pedidos y las reservas todavía no se envían. Faltan RUC, razón social, WhatsApp y dirección exacta.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::backdrop{background:#0d1f18b3}
+#carro{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(100%,440px);max-width:none}#carro[open]{animation:entra .35s cubic-bezier(.2,.8,.2,1)}@keyframes entra{from{transform:translateX(100%)}}
+.cj{padding:18px 20px 28px;display:grid;gap:16px}.ch{display:flex;justify-content:space-between;align-items:center}.ch h2{font-size:38px}.x{width:46px;height:46px;border:0;border-radius:50%;background:#f1e4c8;font-size:22px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center}.it img{width:72px;height:72px;background:#f6dfb0;border-radius:14px}.it .st button{width:40px}
+.of{background:var(--mosta);border-radius:16px;padding:14px 16px;display:grid;gap:10px}.of .b{justify-self:start;background:var(--verde);min-height:44px}
+.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:800;border-top:2px solid var(--tinta);padding-top:12px}#fp{display:grid;gap:14px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hs.w label{flex:1}.hs.w span{background:#f1e4c8}
+.ok{text-align:center;justify-items:center}.ok .band{position:relative;width:260px;height:180px;perspective:800px}.ok .band::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:60px;border-radius:50%;background:#9a6236;box-shadow:0 7px 0 #7a4a26;animation:sube .5s both}.ok .band img:only-child{width:210px;height:210px;left:25px!important;bottom:-8px}.ok .band img{position:absolute;width:120px;height:120px;bottom:22px;animation:cae .7s cubic-bezier(.3,1.500,.5,1) both}@keyframes sube{from{transform:translateY(40px) scale(.6);opacity:0}}@keyframes cae{from{transform:translateY(-220px) rotateY(220deg);opacity:0}}
+.ok pre{white-space:pre-wrap;text-align:left;font:inherit;font-size:16px;background:#fff;border-radius:14px;padding:14px 16px;margin:0;width:100%}
+#ficha{margin:auto;border-radius:26px;width:min(94vw,760px)}#ficha[open]{animation:abre .4s cubic-bezier(.2,1.300,.4,1)}@keyframes abre{from{transform:perspective(900px) rotateX(14deg) scale(.86);opacity:0}}
+.fi{display:grid;grid-template-columns:1fr 1fr}.fi .g{background:var(--f);display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}.fi .g b{width:100%;max-width:340px;aspect-ratio:1;background-size:1600% 100%;display:block}.fi .d{padding:26px;display:grid;gap:12px;align-content:center;position:relative}.fi .x{position:absolute;right:12px;top:12px}.fi h2{font-size:40px;padding-right:44px}
+@media(max-width:620px){.fi{grid-template-columns:1fr}.fi .g b{max-width:270px}}
+#leg{margin:auto;border-radius:20px;padding:26px;width:min(92vw,440px)}#leg p{margin:10px 0 18px}#leg h2{font-size:32px}
+.av2{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:40;background:var(--verde);color:#fff;border-radius:18px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);animation:sale .35s}.av2 .b{min-height:44px;background:var(--mosta);color:var(--tinta);flex:none;padding:0 16px}@keyframes sale{from{transform:translateY(80px)}}@media(max-width:760px){.av2{bottom:76px}}
+</style>
+<dialog id="carro" aria-label="Tu pedido"></dialog>
+<dialog id="ficha" aria-label="Producto"></dialog>
+<dialog id="leg"><h2></h2><p></p><form method="dialog"><button class="b">Entendido</button></form></dialog>
+<div class="av2" role="status" hidden><span></span><button class="b" type="button"></button></div>
+<nav class="abajo" aria-label="Accesos"><a href="#carta"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Carta</a><a href="#reservar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</a><a href="#llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Llegar</a><button type="button" data-carro><svg viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 01-5 5h-2a5 5 0 01-5-5zM17 10h1.500a2.500 2.500 0 010 5H17M9 3v3M13 3v3"/></svg>Pedido<i data-n>0</i></button></nav>
+
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ABRE=8,CIERRA=22;
+/* ---------- Carta: [id, categoría, nombre, detalle, precio, precio por separado] ---------- */
+const CAT={co:['Combos','#f6cd80'],ca:['Cafés','#f3dcb4'],ch:['Chocolate e infusiones','#e7cdb4'],fr:['Bebidas frías','#cfe3d3'],du:['Dulce','#f5d3cb'],sa:['Salado','#f0dd9e']};
+const P=[['c_clasico','co','Combo Clásico','1 americano y 3 rosquitas glaseadas',11,13],['c_dulce','co','Combo Dulce tarde','1 capuchino y 1 porción de queque del día',15,17],['c_desayuno','co','Combo Desayuno','1 café con leche, 1 mixto y 1 jugo',25,29],['c_dos','co','Combo Para dos','2 capuchinos, 3 rosquitas, 2 galletas y 2 alfajorcitos',38,46],
+['espresso','ca','Espresso','Corto, intenso y con crema',6],['americano','ca','Americano','Recién pasado, suave y largo',7],['cafeleche','ca','Café con leche','Cremoso, como en casa',8],['capuchino','ca','Capuchino','Espuma de leche y un toque de cacao',10],['latte','ca','Latte','Con vainilla o caramelo',12],['mocaccino','ca','Mocaccino','Café, chocolate y crema',12],
+['chocolate','ch','Chocolate caliente','Espeso y con malvaviscos',10],['infusion','ch','Té o infusión','Manzanilla, hierbaluisa o muña',6],
+['limonada','fr','Limonada','Recién exprimida, con hierbabuena',9],['maracuya','fr','Maracuyá','Bien helada y con su pulpa',9],['cafehelado','fr','Café helado','Café y hielo, sin vueltas',10],['frappe','fr','Frappé','De café o chocolate, con crema',14],
+['rosquitas','du','Rosquitas dulces','3 rosquitas glaseadas',6],['galleta','du','Galleta grande','1 unidad, con chispas de chocolate',5],['alfajor','du','Alfajorcito','1 unidad, relleno de manjar',5],['queque','du','Queque del día','1 porción. Pregunta por el sabor de hoy',7],['brownie','du','Brownie','1 cuadrado húmedo, con nuez',9],['churros','du','Mini churros','Con salsa de chocolate',10],
+['saladas','sa','Rosquitas saladas','3 rosquitas con hierbas',6],['empanada','sa','Empanadita','1 unidad: queso, pollo o carne',8],['mixto','sa','Mixto caliente','Jamón y queso derretido',12],['palta','sa','Tostada con palta','1 tostada con palta fresca y tomate',13]].map(([id,c,n,d,p,s])=>({id,c,n,d,p,s}));
+const X=Object.fromEntries(P.map(p=>[p.id,p])),JUNTA=[['c_clasico',['americano','rosquitas']],['c_dulce',['capuchino','queque']],['c_desayuno',['cafeleche','mixto','maracuya']]];
+const PAR={ca:'rosquitas',ch:'queque',fr:'empanada',du:'americano',sa:'limonada'};
+const sol=n=>'S/\u00a0'+n,combo=id=>id.startsWith('c_'),foto=id=>`img/p-${id}.webp`,spr=id=>`img/g-${id}.webp`;
+let car={};try{car=JSON.parse(localStorage.sosta||'{}')}catch{}for(const k in car)if(!X[k]||!(car[k]>0))delete car[k];
+const listo={},carga=id=>combo(id)?Promise.resolve():listo[id]??=new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>r();i.src=spr(id)});
+
+/* ---------- Hora de Lima ---------- */
+let luz='a';
+const lima=()=>{const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date),g=t=>f.find(p=>p.type===t).value;return{f:`${g('year')}-${g('month')}-${g('day')}`,h:+g('hour'),m:+g('minute')}};
+const hm=(h,m=0)=>`${h%12||12}${m?':'+String(m).padStart(2,'0'):''}\u00a0${h<12?'a.\u00a0m.':'p.\u00a0m.'}`;
+function hora(){const t=lima(),a=t.h>=ABRE&&t.h<CIERRA,n=luz==='n'||(luz==='a'&&(t.h>=18||t.h<6));
+ $$('[data-est]').forEach(e=>{e.textContent=a?`Abierto ahora, hasta las ${hm(CIERRA)}`:`Cerrado ahora, abrimos a las ${hm(ABRE)}`;e.classList.toggle('no',!a)});
+ $('#llegar').classList.toggle('n',n);$$('[data-luz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.luz===luz));
+ const p=(t.h+t.m/60)/24*100;$('.dia b').style.left=p+'%';const e=$('.dia em');e.style.left=Math.min(88,Math.max(12,p))+'%';e.textContent='Ahora, '+hm(t.h,t.m)}
+hora();setInterval(hora,3e4);
+$$('[data-luz]').forEach(b=>b.onclick=()=>{luz=b.dataset.luz;hora()});
+if(!calm&&matchMedia('(hover:hover)').matches)$$('.d3').forEach(d=>{const s=d.parentElement;s.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();d.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');d.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*5+'deg')});s.addEventListener('pointerleave',()=>{d.style.setProperty('--rx','0deg');d.style.setProperty('--ry','0deg')})});
+
+/* ---------- Inicio: la cámara avanza con el scroll ---------- */
+{const cv=$('#cine'),cx=cv.getContext('2d'),sec=$('#inicio'),cap=$$('.guion>div'),v=innerWidth<=760,K=v?'v':'h',N=v?28:44,F=[],src=i=>`img/${K}${String(i).padStart(3,'0')}.webp`;
+ const po=$('#poster');po.src=src(0);let x=0,obj=0,ult=-1,raf=0;
+ const cerca=i=>{for(let d=0;d<N;d++){if(F[i-d])return i-d;if(F[i+d])return i+d}return -1};
+ function mide(){const r=cv.parentElement.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1.500);cv.width=r.width*k;cv.height=r.height*k;ult=-1;pinta()}
+ function pinta(){const i=cerca(Math.round(x*(N-1)));if(i<0||i===ult)return;ult=i;const m=F[i],s=Math.max(cv.width/m.width,cv.height/m.height),w=m.width*s,h=m.height*s;cx.imageSmoothingQuality='high';cx.drawImage(m,(cv.width-w)/2,(cv.height-h)*.42,w,h)}
+ let act=0;function paso(){raf=0;x+=(obj-x)*.22;if(Math.abs(obj-x)<.0008)x=obj;pinta();const c=x<.13?0:x<.4?1:x<.64?2:x<.88?3:4;if(c!==act){act=c;cap.forEach((e,i)=>e.classList.toggle('on',i===c))}$('.av').style.transform=`scaleX(${x})`;if(x!==obj)raf=requestAnimationFrame(paso)}
+ function lee(){const r=sec.getBoundingClientRect(),t=r.height-innerHeight;obj=t>0?Math.min(1,Math.max(0,-r.top/t)):0;raf||=requestAnimationFrame(paso)}
+ if(!calm){addEventListener('scroll',lee,{passive:true});const o=[...Array(N).keys()].sort((a,b)=>(a%8?a%4?a%2?3:2:1:0)-(b%8?b%4?b%2?3:2:1:0)||a-b);let q=0;
+  const baja=async()=>{while(q<o.length){const i=o[q++],m=new Image;m.src=src(i);try{await m.decode();F[i]=m;if(ult<0||Math.abs(i-x*(N-1))<Math.abs(ult-x*(N-1)))pinta()}catch{}}};
+  const va=()=>{for(let k=0;k<5;k++)baja()};document.readyState==='complete'?va():addEventListener('load',va);
+  const rz=new ResizeObserver(mide);rz.observe(cv.parentElement);lee()}}
+
+/* ---------- Carta ---------- */
+let cat='co';const gr=$('.gr'),tabs=$('.tabs');
+tabs.innerHTML=Object.entries(CAT).map(([k,[n]])=>`<button type="button" data-cat="${k}">${n}</button>`).join('');
+const paso=(id,q)=>`<span class="st"><button type="button" data-menos="${id}" aria-label="Quitar ${X[id].n}">−</button><output>${q}</output><button type="button" data-mas="${id}" aria-label="Agregar ${X[id].n}">+</button></span>`;
+const pie=p=>`<span class="pr">${sol(p.p)}${p.s?`<s>${sol(p.s)}</s>`:''}</span>`+(car[p.id]?paso(p.id,car[p.id]):`<button class="b" type="button" data-mas="${p.id}">Agregar</button>`);
+function carta(){$$('button',tabs).forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+ gr.innerHTML=P.filter(p=>p.c===cat).map(p=>`<article data-p="${p.id}" class="${combo(p.id)?'co':''}"><button class="foto" type="button" data-ver="${p.id}" style="--f:${CAT[p.c][1]}" aria-label="Ver ${p.n}"><span class="pz"><img src="${foto(p.id)}" width="340" height="340" alt="" decoding="async">${combo(p.id)?'':'<b></b>'}</span></button><div class="tx"><h3>${p.n}</h3><p>${p.d}</p><div class="pie">${pie(p)}</div></div></article>`).join('')}
+tabs.onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;carta();const y=gr.getBoundingClientRect().top;if(y<60)scrollBy({top:y-150,behavior:calm?'auto':'smooth'})};
+async function gira(art){const id=art.dataset.p;if(calm||combo(id)||art.classList.contains('gira'))return;await carga(id);const b=$('.pz b',art);if(!b)return;b.style.backgroundImage=`url(${spr(id)})`;art.classList.add('gira');setTimeout(()=>art.classList.remove('gira'),1200)}
+gr.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const f=e.target.closest('.foto');if(f&&!f.contains(e.relatedTarget))gira(f.closest('article'))});
+gr.addEventListener('pointerdown',e=>{const a=e.target.closest('article');if(a)carga(a.dataset.p)});
+
+/* ---------- Pedido ---------- */
+const total=()=>Object.entries(car).reduce((s,[k,q])=>s+X[k].p*q,0),cuenta=()=>Object.values(car).reduce((a,b)=>a+b,0);
+function guarda(){try{localStorage.sosta=JSON.stringify(car)}catch{}$$('[data-n]').forEach(e=>e.textContent=cuenta());$$('article',gr).forEach(a=>$('.pie',a).innerHTML=pie(X[a.dataset.p]));if($('#carro').open)pedido()}
+async function vuela(id,de){const v=$$('[data-carro]').find(e=>e.offsetParent);if(calm||!v||!de)return;const a=de.getBoundingClientRect(),d=v.getBoundingClientRect();await carga(id);
+ const c=document.createElement('div');c.className='vuela';const b=document.createElement('b');b.style.cssText=combo(id)?`background:url(${foto(id)}) center/contain no-repeat`:`background-image:url(${spr(id)});animation:giro .9s steps(16) both`;c.append(b);($('dialog[open]')||document.body).append(c);
+ const x0=a.left+a.width/2-90,y0=a.top+a.height/2-90,x1=d.left+d.width/2-90,y1=d.top+d.height/2-90,my=Math.max(10,Math.min(y0,y1)-90);
+ await c.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${(x0+x1)/2}px,${my}px) scale(1.15)`,offset:.45,easing:'ease-in'},{transform:`translate(${x1}px,${y1}px) scale(.16)`}],{duration:900,easing:'ease-out'}).finished.catch(()=>{});c.remove();v.classList.remove('salta');void v.offsetWidth;v.classList.add('salta')}
+let tAv;function aviso(id){const a=$('.av2'),p=X[id],par=!combo(id)&&PAR[p.c],jn=JUNTA.find(([,i])=>i.includes(id)&&i.every(k=>car[k]));const[s,b]=[a.children[0],a.children[1]];
+ if(jn){s.textContent=`Júntalos en ${X[jn[0]].n} y ahorra ${sol(X[jn[0]].s-X[jn[0]].p)}`;b.textContent='Juntar';b.onclick=()=>{junta(jn);a.hidden=true}}
+ else if(par&&!car[par]){s.textContent=`¿Le sumas ${X[par].n.toLowerCase()} por ${sol(X[par].p)}?`;b.textContent='Sumar';b.onclick=()=>mas(par,b)}
+ else{s.textContent=`${p.n} en tu pedido`;b.textContent='Ver pedido';b.onclick=()=>{a.hidden=true;abre()}}
+ a.hidden=false;clearTimeout(tAv);tAv=setTimeout(()=>a.hidden=true,5500)}
+function mas(id,de){car[id]=(car[id]||0)+1;const art=de?.closest?.('article');vuela(id,art?$('.foto',art):de);guarda();if(!$('#carro').open)aviso(id)}
+function menos(id){car[id]>1?car[id]--:delete car[id];guarda()}
+function junta([c,i]){i.forEach(k=>car[k]>1?car[k]--:delete car[k]);car[c]=(car[c]||0)+1;guarda()}
+const horas=()=>{const t=lima(),ab=t.h>=ABRE&&t.h<CIERRA;let m=ab?Math.ceil((t.h*60+t.m+15)/15)*15:ABRE*60+15;const r=[];for(;m<=CIERRA*60-15&&r.length<24;m+=15)r.push(hm(m/60|0,m%60));return{r,ab,man:t.h>=CIERRA||!r.length}};
+const D={n:'',c:'',m:'Recojo',h:'',t:'',p:'Yape'};
+function pedido(){const c=$('#carro'),k=Object.keys(car);
+ if(!k.length){c.innerHTML=`<div class="cj"><div class="ch"><h2>Tu pedido</h2><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button></div><p>Todavía no hay nada por aquí. ¿Un cafecito?</p><button class="b" type="button" data-cierra data-ir>Ver la carta</button></div>`;return}
+ const j=JUNTA.find(([,i])=>i.every(q=>car[q])),beb=k.some(q=>['ca','ch','fr'].includes(X[q].c)),su=j||k.some(combo)?null:!beb?'americano':!k.some(q=>['du','sa'].includes(X[q].c))?'rosquitas':null,H=horas();
+ c.innerHTML=`<div class="cj"><div class="ch"><h2>Tu pedido</h2><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button></div>
+ ${k.map(q=>`<div class="it"><img src="${foto(q)}" alt=""><div><h3>${X[q].n}</h3>${sol(X[q].p*car[q])}</div>${paso(q,car[q])}</div>`).join('')}
+ ${j?`<div class="of"><p>Lo que elegiste arma el <b>${X[j[0]].n}</b>. Pagas S/ ${X[j[0]].s-X[j[0]].p} menos.</p><button class="b" type="button" data-junta="${j[0]}">Juntar en combo</button></div>`:su?`<div class="of"><p>¿Le sumas ${su==='rosquitas'?'3 rosquitas':'un americano'} por ${sol(X[su].p)}?</p><button class="b" type="button" data-mas="${su}">Sumar</button></div>`:''}
+ <div class="tot"><span>Total</span><span>${sol(total())}</span></div>
+ <form id="fp"><fieldset><legend>¿Cómo lo quieres?</legend><div class="hs w">${['Recojo','En mi mesa'].map(q=>`<label><input type="radio" name="m" value="${q}" ${D.m===q?'checked':''}><span>${q}</span></label>`).join('')}</div></fieldset>
+ ${D.m==='Recojo'?`<label>Hora de recojo${H.man?' (mañana)':''}<select name="h">${(H.r.length?H.r:['8:15 a. m.']).map(q=>`<option ${D.h===q?'selected':''}>${q}</option>`).join('')}</select></label>`:`<label>Número de mesa<input name="t" inputmode="numeric" pattern="[0-9]{1,2}" title="Número de mesa" required></label>`}
+ <div class="dos"><label>Nombre<input name="n" autocomplete="given-name" maxlength="40" required></label><label>Celular<input name="c" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="9[0-9]{8}" title="9 dígitos, empieza con 9" placeholder="9 dígitos" required></label></div>
+ <fieldset><legend>Pago</legend><div class="hs w">${['Yape','Plin','En caja'].map(q=>`<label><input type="radio" name="p" value="${q}" ${D.p===q?'checked':''}><span>${q}</span></label>`).join('')}</div></fieldset>
+ <button class="b">Confirmar pedido, ${sol(total())}</button></form></div>`;
+ const f=$('#fp');for(const q of['n','c','t'])if(f[q])f[q].value=D[q]}
+function abre(){$('.av2').hidden=true;pedido();$('#carro').showModal()}
+const carro=$('#carro');
+carro.addEventListener('input',e=>{if(e.target.name in D){D[e.target.name]=e.target.value;if(e.target.name==='m'){pedido();$('input[name=m]:checked',carro).focus()}}});
+carro.addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const q of f.elements)if(q.name in D&&(q.type!=='radio'||q.checked))D[q.name]=q.value;const k=Object.keys(car),H=horas();
+ const msg=`Hola Sosta, soy ${D.n}.\n`+k.map(q=>`${car[q]} x ${X[q].n}: ${sol(X[q].p*car[q])}`).join('\n')+`\nTotal: ${sol(total())}\n`+(D.m==='Recojo'?`Recojo a las ${D.h||f.h?.value}${H.man?' de mañana':''}`:`Mesa ${D.t}`)+`\nPago: ${D.p}`;
+ carro.innerHTML=`<div class="cj ok"><div class="ch" style="width:100%"><span></span><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button></div><div class="band">${k.slice(0,3).map((q,i,a)=>`<img src="${foto(q)}" alt="" style="left:${a.length>1?i*(140/(a.length-1)):70}px;animation-delay:${.25+i*.18}s">`).join('')}</div><h2></h2><p>Así llegaría tu pedido al WhatsApp de Sosta:</p><pre></pre><p style="font-size:15px">Es un prototipo: todavía no se envió a nadie.</p><button class="b" type="button" data-cierra>Seguir viendo</button></div>`;
+ $('.ok h2').textContent=`¡Listo, ${D.n}!`;$('.ok pre').textContent=msg;car={};try{localStorage.sosta='{}'}catch{}$$('[data-n]').forEach(e=>e.textContent=0);carta();carro.scrollTop=0});
+
+/* ---------- Ficha con giro a mano ---------- */
+async function ver(id){$('.av2').hidden=true;const p=X[id],d=$('#ficha');d.innerHTML=`<div class="fi"><div class="g" style="--f:${CAT[p.c][1]}">${combo(id)?`<img src="${foto(id)}" alt="" width="340" height="340">`:`<b style="background-image:url(${foto(id)});background-size:100% 100%"></b>`}</div><div class="d"><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button><h2>${p.n}</h2><p>${p.d}</p><span class="pr">${sol(p.p)}${p.s?`<s>${sol(p.s)}</s>`:''}</span>${combo(id)?'':'<p style="font-size:15px">Arrastra para girarlo.</p>'}<button class="b" type="button" data-mas="${id}" data-sale>Agregar al pedido</button></div></div>`;d.showModal();
+ if(combo(id))return;await carga(id);const g=$('.g',d),b=$('b',g);if(!b)return;b.style.cssText=`background-image:url(${spr(id)})`;let f=0,x0=null,f0=0,r;const pon=()=>b.style.backgroundPositionX=((f%16+16)%16|0)/15*100+'%';
+ if(!calm){let a=0;const an=t=>{if(!d.open||x0!==null||!b.isConnected)return;a||=t;f=(t-a)/90;pon();if(f<32)r=requestAnimationFrame(an);else{f=0;pon()}};r=requestAnimationFrame(an)}
+ g.onpointerdown=e=>{cancelAnimationFrame(r);x0=e.clientX;f0=f;g.setPointerCapture(e.pointerId)};g.onpointermove=e=>{if(x0!==null){f=f0+(e.clientX-x0)/16;pon()}}}
+
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-cierra]')){b.closest('dialog').close();if('ir'in b.dataset)$('#carta').scrollIntoView();return}
+ if(b=q('[data-mas]')){const f=b.closest('#ficha');if('sale'in b.dataset&&f){const g=$('.g',f).getBoundingClientRect();f.close();mas(b.dataset.mas,{getBoundingClientRect:()=>g})}else mas(b.dataset.mas,b);return}
+ if(b=q('[data-menos]'))return menos(b.dataset.menos);if(b=q('[data-ver]'))return ver(b.dataset.ver);if(b=q('[data-junta]'))return junta(JUNTA.find(j=>j[0]===b.dataset.junta));if(q('[data-carro]'))return abre();
+ if(b=q('[data-leg]')){const[t,x]=b.dataset.leg.split('|');$('#leg h2').textContent=t;$('#leg p').textContent=x;$('#leg').showModal();return}
+ if(e.target.matches('dialog'))e.target.close()});
+addEventListener('message',e=>{const f=$('#promos iframe');if(e.source===f.contentWindow&&X[e.data?.sosta]){const r=f.getBoundingClientRect();mas(e.data.sosta,{getBoundingClientRect:()=>({left:r.left+r.width*.55,top:Math.max(80,r.top+r.height*.4),width:100,height:100})})}});
+
+/* ---------- Reserva ---------- */
+{const d=$('#rd'),h=$('#rh'),f=$('#fr'),o=$('#rok');const t=lima();d.min=t.f;if(!d.value)d.value=t.h>=CIERRA-2?new Date(Date.parse(t.f+'T12:00Z')+864e5).toISOString().slice(0,10):t.f;
+ const pon=()=>{const n=lima(),s=$('input:checked',h)?.value;h.innerHTML=Array.from({length:CIERRA-ABRE},(_,i)=>ABRE+i).map(q=>{const no=d.value===n.f&&q<=n.h;return`<label><input type="radio" name="rh" id="rh${q}" value="${q}" required ${no?'disabled':''} ${!no&&s==q?'checked':''}><span>${hm(q)}</span></label>`}).join('')};pon();d.onchange=pon;
+ f.onsubmit=e=>{e.preventDefault();const q=+$('input:checked',h).value,dia=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.value+'T12:00Z')),p=$('#rp').value;$('h2',o).textContent=`¡Te esperamos, ${$('#rn').value}!`;$('p',o).textContent=`Mesa para ${p} ${p==='1'?'persona':'personas'}, ${dia}, a las ${hm(q)} Es un prototipo: la reserva todavía no se envía.`;f.hidden=true;o.hidden=false;o.focus()};
+ $('button',o).onclick=()=>{f.reset();d.value=lima().f;pon();o.hidden=true;f.hidden=false}}
+carta();guarda();
+}
+</script>
+
+</body></html>
