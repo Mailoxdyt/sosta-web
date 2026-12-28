@@ -235,7 +235,7 @@ function avanza(dt){
  u+=dt*vel;reloj+=dt;if(u>=T3){u-=T3;n++}
  sx+=(mx-sx)*Math.min(1,dt*4);sy+=(my-sy)*Math.min(1,dt*4)}
 let ant=0,raf=0,visto=true;
-function bucle(t){raf=0;const dt=Math.min(.05,(t-ant)/1000||0);ant=t;/* si la computadora va lenta, baja la calidad sola */if(dt>0&&cal>.8&&++cn>20){med+=dt;if(cn===80){if(med/60>.026){cal=cal>1?1:.75;mide()}cn=med=0}}avanza(dt);encuadra();pinta();sigue()}
+function bucle(t){raf=0;const dt=Math.min(.05,(t-ant)/1000||0);ant=t;/* si la computadora va lenta, baja la calidad sola */if(dt>0&&++cn>8){med+=dt;if(cn===32){const m=med/24;if(m>.026){if(cal>.8&&m<.045){cal=cal>1?1:.75;mide()}else if(m>.036){parent.postMessage({sosta:'lento'},'*');pausa(true)}}cn=med=0}}avanza(dt);encuadra();pinta();sigue()}
 function sigue(){if(!raf&&visto&&!parado&&!document.hidden)raf=requestAnimationFrame(bucle)}
 const icono=root.querySelector('.pausa path'),bp=root.querySelector('.pausa');
 function pausa(p){parado=p;icono.setAttribute('d',p?'M4 2l10 6-10 6z':'M3 2h3.6v12H3zM9.4 2H13v12H9.4z');bp.setAttribute('aria-label',p?'Reproducir animación':'Pausar animación');if(p){cancelAnimationFrame(raf);raf=0}else sigue()}
