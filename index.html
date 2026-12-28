@@ -32,7 +32,7 @@ header nav{display:flex;gap:24px}header nav a{color:inherit;text-decoration:none
 <button class="b cb" type="button" data-carro>Tu pedido <i data-n>0</i></button></header>
 
 <style>
-#inicio{height:460vh;position:relative}
+#inicio{height:270vh;position:relative}
 .esc{position:sticky;top:0;height:100vh;height:100svh;padding-top:64px;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e8c08a}
 .cine{position:relative;overflow:hidden;contain:strict}.cine canvas,.cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .guion{background:var(--verde);color:var(--crema);display:grid;padding:clamp(18px,3vh,34px) var(--sala);min-height:clamp(200px,30vh,280px);align-items:center;position:relative}
@@ -40,7 +40,7 @@ header nav{display:flex;gap:24px}header nav a{color:inherit;text-decoration:none
 .guion h1,.guion h2{font-size:clamp(36px,5.4vw,66px)}.guion p{font-size:clamp(17px,1.500vw,20px);max-width:54ch;grid-column:1}.guion .ac{grid-column:2;grid-row:1/3;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .est{position:absolute;left:var(--sala);top:18px;background:var(--crema);border-radius:99px;padding:7px 16px 7px 34px;font-weight:500;font-size:15px;z-index:2}.est::before{content:"";position:absolute;left:15px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#2f9a5c}.est.no::before{background:var(--rojo)}
 .av{position:absolute;left:0;bottom:0;height:5px;background:var(--mosta);width:100%;transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:760px){#inicio{height:380vh}.esc{padding:56px 0 64px}.guion{min-height:236px;padding-block:18px}.guion>div{grid-template-columns:minmax(0,1fr)}.guion .ac{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:8px}.guion .b{padding:0 18px}}
+@media(max-width:760px){#inicio{height:240vh}.esc{padding:56px 0 64px}.guion{min-height:236px;padding-block:18px}.guion>div{grid-template-columns:minmax(0,1fr)}.guion .ac{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:8px}.guion .b{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){#inicio{height:auto}}
 </style>
 <section id="inicio" aria-label="Inicio"><div class="esc">
@@ -193,7 +193,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)$$('.d3').forEach(d=>{const s=d.pa
  /* las medidas se toman una vez, no en cada movimiento del dedo */
  function mide(){const c=cv.parentElement,k=v?1.200:Math.min(devicePixelRatio||1,1.500),w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);top=sec.offsetTop;rec=sec.offsetHeight-innerHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;cx.imageSmoothingQuality=v?'medium':'high';ult=-1}pinta();lee()}
  function pinta(){const i=cerca(Math.round(x*(N-1)));if(i<0||i===ult)return;ult=i;const m=F[i],s=Math.max(cv.width/m.width,cv.height/m.height),w=m.width*s,h=m.height*s;cx.drawImage(m,(cv.width-w)/2,(cv.height-h)*.42,w,h)}
- function paso(){raf=0;x+=(obj-x)*(v?.34:.22);if(Math.abs(obj-x)<.001)x=obj;pinta();const c=x<.13?0:x<.4?1:x<.64?2:x<.88?3:4;if(c!==act){act=c;cap.forEach((e,i)=>e.classList.toggle('on',i===c))}barra.style.transform=`scaleX(${x})`;if(x!==obj)raf=requestAnimationFrame(paso)}
+ function paso(){raf=0;x+=(obj-x)*(v?.5:.36);if(Math.abs(obj-x)<.001)x=obj;pinta();const c=x<.13?0:x<.4?1:x<.64?2:x<.88?3:4;if(c!==act){act=c;cap.forEach((e,i)=>e.classList.toggle('on',i===c))}barra.style.transform=`scaleX(${x})`;if(x!==obj)raf=requestAnimationFrame(paso)}
  function lee(){const o=rec>0?Math.min(1,Math.max(0,(scrollY-top)/rec)):0;if(o!==obj||x!==o){obj=o;raf||=requestAnimationFrame(paso)}}
  /* cada cuadro queda listo en memoria antes de usarse, sin frenar el scroll */
  const trae=async i=>{try{const b=await(await fetch(src(i))).blob();return await createImageBitmap(b)}catch{const m=new Image;m.src=src(i);await m.decode();return m}};
