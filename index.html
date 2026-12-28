@@ -90,8 +90,8 @@ input,select{width:100%;min-height:48px;border:2px solid var(--tinta);border-rad
 <label>Día<input id="rd" type="date" required></label><label>Personas<select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <fieldset class="t"><legend>Hora</legend><div class="hs" id="rh"></div></fieldset>
 <label>Nombre<input id="rn" autocomplete="given-name" required maxlength="40"></label><label>Celular<input id="rc" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 dígitos" pattern="9[0-9]{8}" title="9 dígitos, empieza con 9" required></label>
-<button class="b t">Reservar mesa</button></div></form>
-<div id="rok" hidden tabindex="-1"><h2></h2><p style="margin:12px 0 20px;font-size:20px"></p><button class="b l" type="button">Hacer otra reserva</button></div>
+<button class="b t bw">Reservar por WhatsApp</button></div></form>
+<div id="rok" hidden tabindex="-1"><h2></h2><p style="margin:12px 0 20px;font-size:20px"></p><div class="bs"><a class="b bw" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="b l" type="button" data-ya2>Ya la envié</button><button class="b l" type="button" data-cam>Cambiar</button></div></div>
 <img src="img/gente.webp" width="760" height="798" loading="lazy" alt="Mesera y mesero de Sosta con camisa blanca, corbatín y mandil verde, llevando café y rosquitas">
 </div></section>
 
@@ -117,7 +117,7 @@ footer{background:var(--verde2);color:var(--crema);padding:44px var(--sala)}foot
 <div class="aden"><div class="d3"><img src="img/local-d.webp" width="1300" height="1040" loading="lazy" alt="Sosta por dentro: barra, vitrina con rosquitas, mesas y rejita abierta"><img src="img/local-n.webp" width="1300" height="1040" loading="lazy" alt=""></div><div><h2>Así es Sosta</h2><p>Sosta significa pausa en italiano. Eso queremos darte entre clase y clase.</p><a class="b" href="#reservar">Reservar mesa</a></div></div>
 <div class="dia"><h3 data-est></h3><div><b></b><em></em></div><p><span style="left:33.333%">8 a. m.</span><span style="left:91.667%">10 p. m.</span></p></div>
 </div></section>
-<footer><div class="in"><div><h3>Sosta</h3><p>Todos los días, de 8 a. m. a 10 p. m.<br>Av. Alfredo Mendiola, Los Olivos, Lima</p></div><div><h3>Atajos</h3><a href="#carta">Carta</a><a href="#reservar">Reservar mesa</a></div><div><h3>Información</h3><button type="button" data-leg="Libro de Reclamaciones|Aquí irá el formulario virtual con los datos que pide Indecopi. Debe estar activo antes de abrir la web al público.">Libro de Reclamaciones</button><button type="button" data-leg="Privacidad|Aquí irá cómo se usan el nombre y el celular que deja cada cliente.">Privacidad</button></div><p class="pt">Prototipo: los pedidos y las reservas todavía no se envían. Faltan RUC, razón social, WhatsApp y dirección exacta.</p></div></footer>
+<footer><div class="in"><div><h3>Sosta</h3><p>Todos los días, de 8 a. m. a 10 p. m.<br>Av. Alfredo Mendiola, Los Olivos, Lima</p></div><div><h3>Atajos</h3><a href="#carta">Carta</a><a href="#reservar">Reservar mesa</a><a href="https://wa.me/51938527332" target="_blank" rel="noopener">WhatsApp 938 527 332</a></div><div><h3>Información</h3><button type="button" data-leg="Libro de Reclamaciones|Aquí irá el formulario virtual con los datos que pide Indecopi. Debe estar activo antes de abrir la web al público.">Libro de Reclamaciones</button><button type="button" data-leg="Privacidad|Aquí irá cómo se usan el nombre y el celular que deja cada cliente.">Privacidad</button></div><p class="pt">Los pedidos y las reservas se envían por WhatsApp y valen cuando Sosta los confirma. Página en preparación: faltan RUC, razón social, dirección exacta y Libro de Reclamaciones.</p></div></footer>
 
 <style>
 dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::backdrop{background:#0d1f18b3}
@@ -138,12 +138,17 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::bac
 <dialog id="ficha" aria-label="Producto"></dialog>
 <dialog id="leg"><h2></h2><p></p><form method="dialog"><button class="b">Entendido</button></form></dialog>
 <div class="av2" role="status" hidden><span></span><button class="b" type="button"></button></div>
+<style>
+.wa{position:fixed;right:max(18px,2vw);bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 18px;border-radius:99px;background:#0f7a43;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0d1f1855;transition:transform .2s}.wa:hover{transform:translateY(-3px)}.wa svg,.bw svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.bw{background:#0f7a43!important}
+@media(max-width:760px){.wa{right:14px;bottom:78px;min-height:52px;padding:0 18px 0 14px}.av2:not([hidden])~.wa{bottom:154px}.wa.solo{width:52px;padding:0;justify-content:center}.wa.solo span{position:absolute;opacity:0;pointer-events:none}}
+</style>
+<a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM8.500 11h7M8.500 14h4"/></svg><span></span></a>
 <nav class="abajo" aria-label="Accesos"><a href="#carta"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Carta</a><a href="#reservar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</a><a href="#llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Llegar</a><button type="button" data-carro><svg viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 01-5 5h-2a5 5 0 01-5-5zM17 10h1.500a2.500 2.500 0 010 5H17M9 3v3M13 3v3"/></svg>Pedido<i data-n>0</i></button></nav>
 
 <script>
 {
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const ABRE=8,CIERRA=22;
+const ABRE=8,CIERRA=22,WHATSAPP='51938527332'; // número del negocio con código de país
 /* ---------- Carta: [id, categoría, nombre, detalle, precio, precio por separado] ---------- */
 const CAT={co:['Combos','#f6cd80'],ca:['Cafés','#f3dcb4'],ch:['Chocolate e infusiones','#e7cdb4'],fr:['Bebidas frías','#cfe3d3'],du:['Dulce','#f5d3cb'],sa:['Salado','#f0dd9e']};
 const P=[['c_clasico','co','Combo Clásico','1 americano y 3 rosquitas glaseadas',11,13],['c_dulce','co','Combo Dulce tarde','1 capuchino y 1 porción de queque del día',15,17],['c_desayuno','co','Combo Desayuno','1 café con leche, 1 mixto y 1 jugo',25,29],['c_dos','co','Combo Para dos','2 capuchinos, 3 rosquitas, 2 galletas y 2 alfajorcitos',38,46],
@@ -197,7 +202,7 @@ gr.addEventListener('pointerdown',e=>{const a=e.target.closest('article');if(a)c
 
 /* ---------- Pedido ---------- */
 const total=()=>Object.entries(car).reduce((s,[k,q])=>s+X[k].p*q,0),cuenta=()=>Object.values(car).reduce((a,b)=>a+b,0);
-function guarda(){try{localStorage.sosta=JSON.stringify(car)}catch{}$$('[data-n]').forEach(e=>e.textContent=cuenta());$$('article',gr).forEach(a=>$('.pie',a).innerHTML=pie(X[a.dataset.p]));if($('#carro').open)pedido()}
+function guarda(){try{localStorage.sosta=JSON.stringify(car)}catch{}$$('[data-n]').forEach(e=>e.textContent=cuenta());entrega='';pintaWa();$$('article',gr).forEach(a=>$('.pie',a).innerHTML=pie(X[a.dataset.p]));if($('#carro').open)pedido()}
 async function vuela(id,de){const v=$$('[data-carro]').find(e=>e.offsetParent);if(calm||!v||!de)return;const a=de.getBoundingClientRect(),d=v.getBoundingClientRect();await carga(id);
  const c=document.createElement('div');c.className='vuela';const b=document.createElement('b');b.style.cssText=combo(id)?`background:url(${foto(id)}) center/contain no-repeat`:`background-image:url(${spr(id)});animation:giro .9s steps(16) both`;c.append(b);($('dialog[open]')||document.body).append(c);
  const x0=a.left+a.width/2-90,y0=a.top+a.height/2-90,x1=d.left+d.width/2-90,y1=d.top+d.height/2-90,my=Math.max(10,Math.min(y0,y1)-90);
@@ -223,15 +228,32 @@ function pedido(){const c=$('#carro'),k=Object.keys(car);
  ${D.m==='Recojo'?`<label>Hora de recojo${H.man?' (mañana)':''}<select name="h">${(H.r.length?H.r:['8:15 a. m.']).map(q=>`<option ${D.h===q?'selected':''}>${q}</option>`).join('')}</select></label>`:`<label>Número de mesa<input name="t" inputmode="numeric" pattern="[0-9]{1,2}" title="Número de mesa" required></label>`}
  <div class="dos"><label>Nombre<input name="n" autocomplete="given-name" maxlength="40" required></label><label>Celular<input name="c" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="9[0-9]{8}" title="9 dígitos, empieza con 9" placeholder="9 dígitos" required></label></div>
  <fieldset><legend>Pago</legend><div class="hs w">${['Yape','Plin','En caja'].map(q=>`<label><input type="radio" name="p" value="${q}" ${D.p===q?'checked':''}><span>${q}</span></label>`).join('')}</div></fieldset>
- <button class="b">Confirmar pedido, ${sol(total())}</button></form></div>`;
+ <button class="b bw">${BW}Pedir por WhatsApp, ${sol(total())}</button></form></div>`;
  const f=$('#fp');for(const q of['n','c','t'])if(f[q])f[q].value=D[q]}
 function abre(){$('.av2').hidden=true;pedido();$('#carro').showModal()}
 const carro=$('#carro');
 carro.addEventListener('input',e=>{if(e.target.name in D){D[e.target.name]=e.target.value;if(e.target.name==='m'){pedido();$('input[name=m]:checked',carro).focus()}}});
 carro.addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const q of f.elements)if(q.name in D&&(q.type!=='radio'||q.checked))D[q.name]=q.value;const k=Object.keys(car),H=horas();
- const msg=`Hola Sosta, soy ${D.n}.\n`+k.map(q=>`${car[q]} x ${X[q].n}: ${sol(X[q].p*car[q])}`).join('\n')+`\nTotal: ${sol(total())}\n`+(D.m==='Recojo'?`Recojo a las ${D.h||f.h?.value}${H.man?' de mañana':''}`:`Mesa ${D.t}`)+`\nPago: ${D.p}`;
- carro.innerHTML=`<div class="cj ok"><div class="ch" style="width:100%"><span></span><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button></div><div class="band">${k.slice(0,3).map((q,i,a)=>`<img src="${foto(q)}" alt="" style="left:${a.length>1?i*(140/(a.length-1)):70}px;animation-delay:${.25+i*.18}s">`).join('')}</div><h2></h2><p>Así llegaría tu pedido al WhatsApp de Sosta:</p><pre></pre><p style="font-size:15px">Es un prototipo: todavía no se envió a nadie.</p><button class="b" type="button" data-cierra>Seguir viendo</button></div>`;
- $('.ok h2').textContent=`¡Listo, ${D.n}!`;$('.ok pre').textContent=msg;car={};try{localStorage.sosta='{}'}catch{}$$('[data-n]').forEach(e=>e.textContent=0);carta();carro.scrollTop=0});
+ entrega=(D.m==='Recojo'?`Recojo: ${H.man?'mañana':'hoy'} a las ${D.h||f.h?.value}`:`Lo quiero en la mesa ${D.t}`)+`\nPago: ${D.p}`+(mesaOk()?'':`\nCelular: ${D.c}`);
+ carro.innerHTML=`<div class="cj ok"><div class="ch" style="width:100%"><span></span><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button></div><div class="band">${k.slice(0,3).map((q,i,a)=>`<img src="${foto(q)}" alt="" style="left:${a.length>1?i*(140/(a.length-1)):70}px;animation-delay:${.25+i*.18}s">`).join('')}</div><h2></h2><p>Toca <b>enviar</b> en WhatsApp para que Sosta reciba tu pedido.</p><pre></pre><a class="b bw" target="_blank" rel="noopener">${BW}Abrir WhatsApp otra vez</a><button class="b l" type="button" data-cierra data-ya>Ya lo envié</button></div>`;
+ $('.ok h2').textContent=`Falta un paso, ${D.n}`;$('.ok pre').textContent=mensaje().replace(/\*/g,'');$('.ok a').href=enlace();carro.scrollTop=0;abreWa();pintaWa()});
+
+/* ---------- Mensaje de WhatsApp: saludo + pedido + mesa ---------- */
+let mesa=null,entrega='';try{mesa=JSON.parse(localStorage.sostaMesa||'null')}catch{}
+const diaL=d=>new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T12:00Z'));
+function mesaOk(){const t=lima();if(mesa&&(!mesa.d||mesa.d<t.f||(mesa.d===t.f&&mesa.q<=t.h)))mesa=null;return mesa}
+function guardaMesa(m){mesa=m;try{m?localStorage.sostaMesa=JSON.stringify(m):localStorage.removeItem('sostaMesa')}catch{}pintaWa()}
+function mensaje(){const k=Object.keys(car),m=mesaOk(),n=(D.n||m?.n||'').trim(),q=k.length&&m?'hacer un pedido y separar una mesa':k.length?'hacer un pedido':m?'separar una mesa':'hacer una consulta';
+ const l=[`¡Hola, Sosta! ☕${n?` Soy ${n}.`:''}`,`Los encontré en su página web y quiero ${q}.`];
+ if(k.length)l.push('','*MI PEDIDO*',...k.map(i=>`• ${car[i]} x ${X[i].n}: ${sol(X[i].p*car[i])}`),`*Total: ${sol(total())}*`,...(entrega?[entrega]:[]));
+ if(m)l.push('','*MI MESA*',`Día: ${diaL(m.d)}`,`Hora: ${hm(m.q)}`,`Personas: ${m.p}`,`Nombre: ${m.n}`,`Celular: ${m.c}`);
+ l.push('',k.length||m?'Espero su confirmación. ¡Gracias!':'¿Me pueden ayudar? ¡Gracias!');return l.join('\n').replace(/\u00a0/g,' ')}
+const enlace=()=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje())}`;
+function abreWa(){const a=document.createElement('a');a.href=enlace();a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function pintaWa(){const w=$('#wa'),k=cuenta(),m=mesaOk();$('span',w).textContent=k&&m?'Enviar pedido y mesa':k?'Enviar pedido':m?'Enviar reserva':'WhatsApp';w.classList.toggle('solo',!k&&!m);w.href=enlace()}
+$('#wa').addEventListener('click',pintaWa);$('#wa').addEventListener('pointerdown',pintaWa);
+const BW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.100zM8.500 11h7M8.500 14h4"/></svg>';
+function enviado(){car={};entrega='';D.h=D.t='';guardaMesa(null);guarda();carta();$('#rok').hidden=true;$('#fr').hidden=false}
 
 /* ---------- Ficha con giro a mano ---------- */
 async function ver(id){$('.av2').hidden=true;const p=X[id],d=$('#ficha');d.innerHTML=`<div class="fi"><div class="g" style="--f:${CAT[p.c][1]}">${combo(id)?`<img src="${foto(id)}" alt="" width="340" height="340">`:`<b style="background-image:url(${foto(id)});background-size:100% 100%"></b>`}</div><div class="d"><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button><h2>${p.n}</h2><p>${p.d}</p><span class="pr">${sol(p.p)}${p.s?`<s>${sol(p.s)}</s>`:''}</span>${combo(id)?'':'<p style="font-size:15px">Arrastra para girarlo.</p>'}<button class="b" type="button" data-mas="${id}" data-sale>Agregar al pedido</button></div></div>`;d.showModal();
@@ -240,7 +262,7 @@ async function ver(id){$('.av2').hidden=true;const p=X[id],d=$('#ficha');d.inner
  g.onpointerdown=e=>{cancelAnimationFrame(r);x0=e.clientX;f0=f;g.setPointerCapture(e.pointerId)};g.onpointermove=e=>{if(x0!==null){f=f0+(e.clientX-x0)/16;pon()}}}
 
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
- if(b=q('[data-cierra]')){b.closest('dialog').close();if('ir'in b.dataset)$('#carta').scrollIntoView();return}
+ if(b=q('[data-cierra]')){b.closest('dialog').close();if('ya'in b.dataset)enviado();if('ir'in b.dataset)$('#carta').scrollIntoView();return}
  if(b=q('[data-mas]')){const f=b.closest('#ficha');if('sale'in b.dataset&&f){const g=$('.g',f).getBoundingClientRect();f.close();mas(b.dataset.mas,{getBoundingClientRect:()=>g})}else mas(b.dataset.mas,b);return}
  if(b=q('[data-menos]'))return menos(b.dataset.menos);if(b=q('[data-ver]'))return ver(b.dataset.ver);if(b=q('[data-junta]'))return junta(JUNTA.find(j=>j[0]===b.dataset.junta));if(q('[data-carro]'))return abre();
  if(b=q('[data-leg]')){const[t,x]=b.dataset.leg.split('|');$('#leg h2').textContent=t;$('#leg p').textContent=x;$('#leg').showModal();return}
@@ -250,8 +272,9 @@ addEventListener('message',e=>{const f=$('#promos iframe');if(e.source===f.conte
 /* ---------- Reserva ---------- */
 {const d=$('#rd'),h=$('#rh'),f=$('#fr'),o=$('#rok');const t=lima();d.min=t.f;if(!d.value)d.value=t.h>=CIERRA-2?new Date(Date.parse(t.f+'T12:00Z')+864e5).toISOString().slice(0,10):t.f;
  const pon=()=>{const n=lima(),s=$('input:checked',h)?.value;h.innerHTML=Array.from({length:CIERRA-ABRE},(_,i)=>ABRE+i).map(q=>{const no=d.value===n.f&&q<=n.h;return`<label><input type="radio" name="rh" id="rh${q}" value="${q}" required ${no?'disabled':''} ${!no&&s==q?'checked':''}><span>${hm(q)}</span></label>`}).join('')};pon();d.onchange=pon;
- f.onsubmit=e=>{e.preventDefault();const q=+$('input:checked',h).value,dia=new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.value+'T12:00Z')),p=$('#rp').value;$('h2',o).textContent=`¡Te esperamos, ${$('#rn').value}!`;$('p',o).textContent=`Mesa para ${p} ${p==='1'?'persona':'personas'}, ${dia}, a las ${hm(q)} Es un prototipo: la reserva todavía no se envía.`;f.hidden=true;o.hidden=false;o.focus()};
- $('button',o).onclick=()=>{f.reset();d.value=lima().f;pon();o.hidden=true;f.hidden=false}}
+ const lista=()=>{const m=mesaOk();if(!m){o.hidden=true;f.hidden=false;return}$('h2',o).textContent=`Falta un paso, ${m.n}`;$('p',o).textContent=`Mesa para ${m.p} ${m.p==='1'?'persona':'personas'}, ${diaL(m.d)}, a las ${hm(m.q)} Toca enviar en WhatsApp. Tu mesa queda separada cuando Sosta te confirme.`;$('a',o).href=enlace();f.hidden=true;o.hidden=false};
+ f.onsubmit=e=>{e.preventDefault();guardaMesa({d:d.value,q:+$('input:checked',h).value,p:$('#rp').value,n:$('#rn').value.trim(),c:$('#rc').value});lista();o.focus();abreWa()};
+ $('a',o).onclick=()=>$('a',o).href=enlace();$('[data-ya2]',o).onclick=()=>{enviado();f.reset();d.value=lima().f;pon()};$('[data-cam]',o).onclick=()=>{guardaMesa(null);o.hidden=true;f.hidden=false};lista()}
 carta();guarda();
 }
 </script>
