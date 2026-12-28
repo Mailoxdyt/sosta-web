@@ -156,6 +156,7 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::bac
 .cfp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:6px 10px 6px 6px}.cfp img{width:60px;height:60px;flex:none;border-radius:14px}.cfp div{flex:1;line-height:1.25}.cfp b{display:block;font-weight:700}.cfp .b{min-height:44px;padding:0 15px;background:var(--verde)}.cfp .b.ya{background:var(--mosta);color:var(--tinta)}
 .cfg{align-self:flex-start;min-height:46px}.cfg.wapp{background:#0f7a43}
 .cfe{align-self:flex-start;display:flex;gap:6px;background:#f3e4c4;border-radius:20px;border-bottom-left-radius:6px;padding:16px 17px}.cfe i{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:cfe 1s infinite}.cfe i:nth-child(2){animation-delay:.15s}.cfe i:nth-child(3){animation-delay:.3s}@keyframes cfe{30%{transform:translateY(-6px)}60%{transform:none}}
+.cfo{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}.cfo>*{min-height:46px;padding:0 17px;border:2px solid var(--verde);border-radius:99px;background:#fff;color:var(--verde);font:700 17px/1.2 Gabarito,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}@media(hover:hover){.cfo>*:hover{background:var(--verde);color:#fff}}.cfo>*:active{background:var(--verde);color:#fff}.cfo.dos2>*{flex:1 1 auto;min-width:110px}.cfo .wapp{background:#0f7a43;border-color:#0f7a43;color:#fff}
 .cfq{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}.cfq button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#f0e0bd;font-weight:500}
 #cff{display:flex;gap:8px;padding:6px 14px 14px}#cff input{flex:1;min-height:50px;border:2px solid var(--verde);border-radius:99px;background:#fff;padding:0 18px;font-size:17px}#cff .b{width:50px;min-height:50px;padding:0;flex:none}#cff svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){.cf{width:60px;height:60px;right:10px;bottom:74px}.cf span{display:none}#coff{inset:auto 0 0;width:auto;height:min(88dvh,720px);border-radius:26px 26px 0 0}.cfa .abajo{visibility:hidden}.cfh{padding-block:8px}.cfc{width:58px;height:58px}}
@@ -167,7 +168,7 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::bac
  <div class="cfh"><div class="cfc" aria-hidden="true"></div><div><h2>Coff</h2><p>Asistente virtual de Sosta</p></div><button class="x" type="button" id="cfx" aria-label="Cerrar el chat">✕</button></div>
  <div class="cfm" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
  <div class="cfq"></div>
- <form id="cff"><input id="cfi" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta"><button class="b" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+ <form id="cff"><input id="cfi" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="O escribe tu pregunta" aria-label="Escribe tu pregunta"><button class="b" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </section>
 <!--/COFF-->
 <dialog id="carro" aria-label="Tu pedido"></dialog>
@@ -305,7 +306,7 @@ function pintaWa(){const w=$('#wa'),k=cuenta(),m=mesaOk();$('span',w).textConten
 {const io=new IntersectionObserver(e=>$('#wa').classList.toggle('fu',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'});io.observe($('#reservar'))}
 for(const w of['#wa','#wa2'])for(const t of['pointerdown','click'])$(w).addEventListener(t,pintaWa);
 const BW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.100zM8.500 11h7M8.500 14h4"/></svg>';
-function enviado(){car={};entrega='';D.h=D.t='';guardaMesa(null);guarda();carta();$('#rok').hidden=true;$('#fr').hidden=false}
+function enviado(){if(cuenta())try{localStorage.sostaUlt=JSON.stringify({f:lima().f,x:Object.keys(car).map(i=>`${car[i]} x ${X[i].n}`),t:total(),n:D.n})}catch{}car={};entrega='';D.h=D.t='';guardaMesa(null);guarda();carta();$('#rok').hidden=true;$('#fr').hidden=false}
 
 /* ---------- Ficha con giro a mano ---------- */
 async function ver(id){$('.av2').hidden=true;const p=X[id],d=$('#ficha');d.innerHTML=`<div class="fi"><div class="g" style="--f:${CAT[p.c][1]}">${combo(id)?`<img src="${foto(id)}" alt="" width="340" height="340">`:`<b style="background-image:url(${foto(id)});background-size:100% 100%"></b>`}</div><div class="d"><button class="x" type="button" data-cierra aria-label="Cerrar">✕</button><h2>${p.n}</h2><p>${p.d}</p><span class="pr">${sol(p.p)}${p.s?`<s>${sol(p.s)}</s>`:''}</span>${combo(id)?'':'<p style="font-size:15px">Arrastra para girarlo.</p>'}<button class="b" type="button" data-mas="${id}" data-sale>Agregar al pedido</button></div></div>`;d.showModal();
@@ -346,16 +347,47 @@ addEventListener('message',e=>{const f=$('#promos iframe');if(f&&e.source===f.co
    Con la dirección del Worker de Cloudflare: responde con inteligencia artificial. */
 const COFF_URL='';
 {const caja=$('#coff'),bt=$('#cfb'),log=$('.cfm',caja),cara=$('.cfc',caja),inp=$('#cfi'),hist=[];let ocupada=false,saludo=false,tc;
- const SUG=['¿Qué me recomiendas?','Tengo S/ 12','¿Dónde están?','Quiero separar mesa','¿Hacen delivery?'];
- $('.cfq',caja).innerHTML=SUG.map(t=>`<button type="button">${t}</button>`).join('');
+ const FIJOS=[['Menú',()=>menu('¿Con qué te ayudo?')],['Hacer pedido',()=>cats()],['Mi pedido',()=>resumen()],['Consultar pedido',()=>consulta()]];
+ $('.cfq',caja).innerHTML=FIJOS.map(([t],i)=>`<button type="button" data-f="${i}">${t}</button>`).join('');
  const gesto=(c,ms)=>{clearTimeout(tc);cara.classList.remove('habla','feliz');if(c){cara.classList.add(c);if(ms)tc=setTimeout(()=>cara.classList.remove(c),ms)}};
  const pone=(el)=>{log.append(el);log.scrollTo({top:log.scrollHeight,behavior:calm?'auto':'smooth'});return el},burb=(t,c)=>{const p=document.createElement('p');p.className=c;p.textContent=t;return pone(p)};
  const ACC={reservar:['Separar mesa','#reservar'],llegar:['Ver cómo llegar','#llegar'],carta:['Ver la carta','#carta'],whatsapp:['Escribir por WhatsApp']};
- function dice(r){burb(r.t,'c');for(const id of r.p||[]){const x=X[id],d=document.createElement('div');d.className='cfp';d.innerHTML=`<img src="${foto(id)}" alt="" style="background:${CAT[x.c][1]}"><div><b>${x.n}</b>${sol(x.p)}</div><button class="b" type="button" data-mas="${id}" aria-label="Agregar ${x.n}">Agregar</button>`;$('button',d).addEventListener('click',e=>{const b=e.currentTarget;setTimeout(()=>{b.textContent=car[id]>1?`Van ${car[id]}`:'Agregado';b.classList.add('ya');gesto('feliz',1600);if(!$('[data-carro]',log)){const v=document.createElement('button');v.type='button';v.className='b cfg';v.dataset.carro='';v.textContent='Ver mi pedido';v.onclick=()=>abre2(false);pone(v)}},0)});pone(d)}
-  const a=ACC[r.a];if(a){const b=document.createElement('a');b.className='b cfg';b.textContent=a[0];if(a[1]){b.href=a[1];b.onclick=()=>abre2(false)}else{b.classList.add('wapp');b.target='_blank';b.rel='noopener';b.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola, Sosta! Vengo de la página web y tengo una consulta: '+(hist.filter(h=>h.r==='u').at(-1)?.t||''))}`}pone(b)}
-  hist.push({r:'c',t:r.t});gesto('habla',Math.min(2600,500+r.t.length*22))}
+ function dice(r){burb(r.t,'c');for(const id of r.p||[]){const x=X[id],d=document.createElement('div');d.className='cfp';d.innerHTML=`<img src="${foto(id)}" alt="" style="background:${CAT[x.c][1]}"><div><b>${x.n}</b>${sol(x.p)}</div><button class="b" type="button" data-mas="${id}" aria-label="Agregar ${x.n}">Agregar</button>`;$('button',d).addEventListener('click',e=>{const b=e.currentTarget;setTimeout(()=>{b.textContent=car[id]>1?`Van ${car[id]}`:'Agregado';b.classList.add('ya');gesto('feliz',1600);masq(x)},0)});pone(d)}
+  const a=ACC[r.a];if(a){const b=document.createElement('a');b.className='b cfg';b.textContent=a[0];if(a[1]){b.href=a[1];b.onclick=()=>abre2(false)}else{b.classList.add('wapp');b.target='_blank';b.rel='noopener';b.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola, Sosta! Vengo de la página web y tengo una consulta: '+(r.q||''))}`}pone(b)}
+  if(r.o)opc(r.o);hist.push({r:'c',t:r.t});gesto('habla',Math.min(2600,500+r.t.length*22))}
 
- /* respuestas sin internet de por medio */
+ /* ---- preguntas con botones ---- */
+ let acto=null;
+ const quita=()=>{acto?.el.remove();acto=null};
+ function opc(o){quita();const el=document.createElement('div');el.className='cfo'+(o.length===2?' dos2':'');
+  o.forEach(([t,f,href])=>{const b=document.createElement(href?'a':'button');b.textContent=t;if(href){b.href=href();b.target='_blank';b.rel='noopener';b.className='wapp'}else b.type='button';b.onclick=()=>{if(href)b.href=href();setTimeout(()=>toca(t,f),0)};el.append(b)});pone(el);acto={el,o}}
+ const espera=()=>new Promise(r=>setTimeout(r,calm?0:420));
+ async function toca(t,f){if(ocupada)return;ocupada=true;quita();burb(t,'y');hist.push({r:'u',t});gesto();await espera();ocupada=false;f()}
+ const sino=(si,no)=>[['Sí',si],['No',no]];
+ const fin=()=>dice({t:'¡Listo! Aquí estaré, bien calientita, por si necesitas algo más.',o:[['Volver al menú',()=>menu('¿Con qué te ayudo?')]]});
+ const otra=(t,x={})=>{dice({t,...x});setTimeout(()=>dice({t:'¿Te ayudo con algo más?',o:sino(()=>menu('Claro, dime:'),fin)}),calm?0:700)};
+ const abre1=()=>{const t=lima();return t.h>=ABRE&&t.h<CIERRA};
+ function menu(t){dice({t,o:[['Recomiéndame algo',reco],['Hacer mi pedido',cats],['Ver combos',combos],['Separar una mesa',mesaQ],['Horario',()=>otra(`Atendemos todos los días, de 8 a. m. a 10 p. m. ${abre1()?'Ahora mismo estamos abiertos.':'Ahora estamos cerrados, abrimos a las 8 a. m.'}`)],['Cómo llegar',()=>otra('Estamos en la Av. Alfredo Mendiola, Los Olivos, al costado de la Universidad César Vallejo. Busca el letrero verde con la tacita.',{a:'llegar'})],['Formas de pago',()=>otra(PAGO)],['Consultar mi pedido',consulta],['Hablar con Sosta',()=>otra('Escríbele a Sosta por WhatsApp y te responde directamente.',{a:'whatsapp'})]]})}
+ const PAGO='Puedes elegir Yape, Plin o pagar en caja. Lo marcas en "Tu pedido" y Sosta te confirma los datos por WhatsApp.';
+ /* recomendación con sí o no */
+ const van=(t,p)=>dice({t,p,o:[['Otra recomendación',reco],['Ver toda la carta',cats],['Volver al menú',()=>menu('¿Con qué te ayudo?')]]});
+ function reco(){dice({t:'A ver, ¿se te antoja algo dulce?',o:sino(
+  ()=>dice({t:'¿Lo acompañamos con un café?',o:sino(()=>van('Entonces estos son para ti:',['c_clasico','c_dulce','mocaccino']),()=>van('Mira estos dulces:',['brownie','queque','churros']))}),
+  ()=>dice({t:'¿Vienes con hambre?',o:sino(()=>van('Para quedar bien, te recomiendo:',['c_desayuno','mixto','empanada']),()=>dice({t:'¿Prefieres algo frío?',o:sino(()=>van('Bien heladitas:',['maracuya','limonada','frappe']),()=>van('Algo calientito para la pausa:',['americano','capuchino','infusion']))}))}))})}
+ function combos(){dice({t:'Con los combos pagas menos que por separado:',p:P.filter(x=>combo(x.id)).map(x=>x.id),o:[['Ver otras cosas',cats],['Volver al menú',()=>menu('¿Con qué te ayudo?')]]})}
+ function mesaQ(){dice({t:'¿Quieres elegir tu mesa en el plano ahora?',o:sino(()=>{abre2(false);$('#reservar').scrollIntoView({behavior:calm?'auto':'smooth'});menu('Cuando termines de separar tu mesa, sigo aquí:')},()=>menu('Está bien. ¿Vemos otra cosa?'))})}
+ /* pedido paso a paso */
+ function cats(){dice({t:'¿Qué te gustaría?',o:[...Object.entries(CAT).map(([c,[n]])=>[n,()=>dice({t:`${n}. Toca Agregar en lo que quieras:`,p:P.filter(x=>x.c===c).map(x=>x.id),o:[['Ver otra categoría',cats],cuenta()?['Terminar mi pedido',resumen]:['Volver al menú',()=>menu('¿Con qué te ayudo?')]]})]),...(cuenta()?[['Terminar mi pedido',resumen]]:[])]})}
+ let pm=null;const txm=x=>`Agregué ${x.n}. Llevas ${cuenta()} ${cuenta()===1?'producto':'productos'}, ${sol(total())}. ¿Quieres algo más?`;
+ function masq(x){if(pm&&acto===pm.a){pm.p.textContent=txm(x);log.append(pm.p,acto.el);log.scrollTo({top:log.scrollHeight,behavior:calm?'auto':'smooth'});return}dice({t:txm(x),o:sino(cats,resumen)});pm={p:$$('.c',log).at(-1),a:acto}}
+ function resumen(){const k=Object.keys(car);if(!k.length)return dice({t:'Todavía no tienes nada en tu pedido. ¿Lo armamos?',o:sino(cats,()=>menu('Está bien. ¿Vemos otra cosa?'))});
+  dice({t:`Tu pedido:\n${k.map(i=>`${car[i]} x ${X[i].n}, ${sol(X[i].p*car[i])}`).join('\n')}\nTotal: ${sol(total())}\n\n¿Está bien así?`,o:[['Sí',()=>dice({t:'¿Es para llevar?',o:sino(()=>manda2('Para llevar'),()=>manda2('Para tomar en el local'))})],['No, cambiarlo',()=>{abre2(false);abre();menu('Ya puedes seguir por aquí:')}]]})}
+ function manda2(e){dice({t:'¿Enviamos tu pedido a Sosta por WhatsApp?',o:[['Sí, abrir WhatsApp',()=>dice({t:'Toca enviar en WhatsApp para que Sosta lo reciba. ¿Ya lo enviaste?',o:sino(()=>{enviado();dice({t:'¡Buenazo! Sosta te confirma por WhatsApp. ¿Quieres algo más?',o:[['Consultar mi pedido',consulta],['Volver al menú',()=>menu('¿Con qué te ayudo?')]]})},()=>manda2(e))}),()=>{entrega=e;return enlace()}],['Todavía no',()=>menu('Tranquilo, tu pedido queda guardado. ¿Vemos otra cosa?')]]})}
+ function consulta(){if(cuenta())return dice({t:`Tienes un pedido de ${sol(total())} que todavía no marcaste como enviado. ¿Lo enviamos?`,o:sino(resumen,preg)});preg()}
+ function preg(){let u=null;try{u=JSON.parse(localStorage.sostaUlt||'null')}catch{}if(u?.f!==lima().f)u=null;
+  dice({t:u?`Tu último pedido fue: ${u.x.join(', ')}. Sosta te dice por WhatsApp cómo va.`:'Yo no puedo ver el estado de tu pedido, pero Sosta te lo dice por WhatsApp.',o:[['Consultar por WhatsApp',()=>dice({t:'Toca enviar y Sosta te responde. ¿Te ayudo con algo más?',o:sino(()=>menu('Claro, dime:'),fin)}),()=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola, Sosta! ☕${u?.n?` Soy ${u.n}.`:''} Quiero consultar cómo va mi pedido.${u?`\n\n*MI PEDIDO*\n${u.x.map(q=>'• '+q).join('\n')}\n*Total: S/ ${u.t}*`:''}\n\n¡Gracias!`)}`],['Volver al menú',()=>menu('¿Con qué te ayudo?')]]})}
+
+ /* respuestas cuando el cliente escribe */
  const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim();
  const CLAVE=[['cafe helado','cafehelado'],['cafe con leche','cafeleche'],['cafe leche','cafeleche'],['rosquitas saladas','saladas'],['combo clasico','c_clasico'],['clasico','c_clasico'],['dulce tarde','c_dulce'],['combo desayuno','c_desayuno'],['para dos','c_dos'],['espres','espresso'],['expres','espresso'],['american','americano'],['capuc','capuchino'],['capucc','capuchino'],['latte','latte'],['mocac','mocaccino'],['moca','mocaccino'],['chocolate caliente','chocolate'],['infusion','infusion'],['manzanilla','infusion'],['hierbaluisa','infusion'],['muna','infusion'],['te','infusion'],['limonada','limonada'],['maracuya','maracuya'],['frap','frappe'],['rosquita','rosquitas'],['dona','rosquitas'],['galleta','galleta'],['alfajor','alfajor'],['queque','queque'],['keke','queque'],['brownie','brownie'],['churro','churros'],['empanad','empanada'],['mixto','mixto'],['sanguch','mixto'],['sandwich','mixto'],['palta','palta'],['tostada','palta']];
  const halla=q=>{let s=' '+q+' ';const r=[];for(const[k,id]of CLAVE){const i=s.indexOf(' '+k+(k.length<3?' ':''));if(i>=0&&!r.includes(id)){r.push(id);s=s.slice(0,i+1)+s.slice(i+1).replace(/^\S*/,k.includes(' ')?m=>'#':'#')}}return r.slice(0,3)};
@@ -363,9 +395,12 @@ const COFF_URL='';
  function sabe(txt){const q=lim(txt),t=lima(),ab=t.h>=ABRE&&t.h<CIERRA,es=r=>r.test(q),ids=halla(q);
   if(es(/nuez|nuec|frutos secos|mani\b/))return{t:'El brownie lleva nuez, así que evítalo si te hace daño. De los demás productos no puedo asegurarte qué llevan: confírmalo con Sosta antes de pedir.',a:'whatsapp'};
   if(es(/alerg|celiac|gluten|lactosa|diabet|embaraz|intoleran|vegan|sin azucar/))return{t:'En eso prefiero no adivinar. Yo no puedo asegurarte qué lleva cada producto, así que confírmalo con Sosta antes de pedir.',a:'whatsapp'};
-  if(es(/reclam|queja|mal servicio|pesim|demora/))return{t:'Lamento que hayas pasado un mal momento. Cuéntaselo a Sosta por WhatsApp para que lo resuelvan contigo.',a:'whatsapp'};
+  if(es(/reclam|queja|mal servicio|pesim/))return{t:'Lamento que hayas pasado un mal momento. Cuéntaselo a Sosta por WhatsApp para que lo resuelvan contigo.',a:'whatsapp'};
+  if(es(/(consult|estado|como va|donde esta|demora\w*).*pedido|mi pedido/))return{f:consulta};
+  if(es(/^(menu|ayuda|opciones|inicio)$/))return{f:()=>menu('¿Con qué te ayudo?')};
   if(es(/reserv|separ\w* (una |la |mi )?mesa|mesa/))return{t:'Elige cuántos son, el día, la hora y tu mesa en el plano. Queda separada cuando Sosta te confirma por WhatsApp.',a:'reservar'};
-  if(es(/delivery|envio|a domicilio|yape|plin|tarjeta|efectivo|pagar|pago|wifi|wi fi|internet|estaciona|cochera|bano|mascota|perr|factura|trabajo|cumple/))return{t:'Eso no lo tengo confirmado, y no quiero darte un dato equivocado. Pregúntale a Sosta por WhatsApp.',a:'whatsapp'};
+  if(es(/yape|plin|efectivo|pagar|pago/)&&!es(/tarjeta/))return{t:PAGO};
+  if(es(/delivery|envio|a domicilio|tarjeta|wifi|wi fi|internet|estaciona|cochera|bano|mascota|perr|factura|trabajo|cumple/))return{t:'Eso no lo tengo confirmado, y no quiero darte un dato equivocado. Pregúntale a Sosta por WhatsApp.',a:'whatsapp'};
   if(es(/hora|abiert|abren|cierran|cerrad|atienden|domingo|feriado|que dia/))return{t:`Atendemos todos los días, de 8 a. m. a 10 p. m. ${ab?'Ahora mismo estamos abiertos.':'Ahora estamos cerrados, abrimos a las 8 a. m.'}`,a:ab?'llegar':'reservar'};
   if(es(/donde|direcc|ubica|llegar|queda|mapa|cesar vallejo|ucv/))return{t:'Estamos en la Av. Alfredo Mendiola, Los Olivos, al costado de la Universidad César Vallejo. Busca el letrero verde con la tacita.',a:'llegar'};
   const n=+(q.match(/(?:s |tengo |con |hasta |menos de |presupuesto de )(\d{1,3})\b/)||q.match(/\b(\d{1,3}) (?:soles|sol|lucas)/)||[])[1];
@@ -383,7 +418,7 @@ const COFF_URL='';
   if(es(/cafe/))return{t:'¿Lo prefieres intenso o cremoso? El americano es suave y largo, y el capuchino lleva espuma y un toque de cacao.',p:['americano','capuchino','mocaccino']};
   if(es(/recomiend|suger|que tienen|que hay|carta|menu|precio|cuanto|favorit|mejor/))return{t:elige(['Mi consentido es el Combo Clásico: un americano y 3 rosquitas. Si te gusta más dulce, el capuchino con queque.','Yo empezaría por el Combo Clásico. Y si hay antojo, un brownie con nuez.']),p:['c_clasico','c_dulce','brownie'],a:'carta'};
   if(es(/quien eres|eres (un|una) |robot|persona|humano|tu nombre|como te llamas|\bia\b/))return{t:'Soy Coff, la tacita anfitriona de Sosta. Soy una asistente virtual: te ayudo con la carta, los combos y cómo separar tu mesa.'};
-  if(es(/pedir|pedido|comprar|ordenar/))return{t:'Toca Agregar en lo que te guste y luego envía tu pedido por WhatsApp desde "Tu pedido".',a:'carta'};
+  if(es(/pedir|pedido|comprar|ordenar/))return{t:'Toca Agregar en lo que te guste y luego envía tu pedido por WhatsApp desde "Tu pedido".',f:cats};
   if(es(/gracias|genial|perfecto|chevere|bacan/))return{t:'¡Con gusto! Aquí estaré, bien calientita, por si necesitas algo más.'};
   if(es(/^(hola|buen|hey|ola|holi|que tal)/))return{t:'¡Hola! ¿Se te antoja algo dulce, algo salado o solo un buen café?'};
   if(es(/chau|adios|hasta luego|nos vemos/))return{t:'¡Hasta pronto! Te guardo un cafecito.'};
@@ -391,10 +426,10 @@ const COFF_URL='';
 
  async function piensa(t){if(COFF_URL)try{const c=new AbortController,k=setTimeout(()=>c.abort(),12e3),r=await fetch(COFF_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist.slice(-8)}),signal:c.signal});clearTimeout(k);if(r.ok){const j=await r.json();if(typeof j.texto==='string'&&j.texto.trim())return{t:j.texto.slice(0,600),p:(Array.isArray(j.productos)?j.productos:[]).filter(i=>Object.hasOwn(X,i)).slice(0,3),a:Object.hasOwn(ACC,j.accion)?j.accion:''}}}catch{}
   await new Promise(r=>setTimeout(r,calm?0:550));return sabe(t)}
- async function manda(t){t=t.trim();if(!t||ocupada)return;ocupada=true;hist.push({r:'u',t});burb(t,'y');gesto();const e=document.createElement('div');e.className='cfe';e.setAttribute('aria-label','Coff está escribiendo');e.innerHTML='<i></i><i></i><i></i>';pone(e);const r=await piensa(t);e.remove();dice(r);ocupada=false}
- function abre2(v){coffAb=v;caja.hidden=!v;document.body.classList.toggle('cfa',v);bt.setAttribute('aria-expanded',v);if(v){$('.av2').hidden=true;if(!saludo){saludo=true;const h=lima().h;dice({t:`${h<12&&h>4?'¡Buenos días!':h<19&&h>4?'¡Buenas tardes!':'¡Buenas noches!'} Soy Coff, la tacita de Sosta. ¿Qué se te antoja hoy?`});hist.length=0}if(!LITE||matchMedia('(hover:hover)').matches)inp.focus()}else bt.focus({preventScroll:true})}
+ async function manda(t){t=t.trim();if(!t||ocupada)return;const l=lim(t),op=acto?.o.find(([n,,h])=>!h&&(lim(n)===l||(/^(si|sip|claro|ya|dale|ok)$/.test(l)&&lim(n)==='si')||(/^(no|nop|nada)$/.test(l)&&lim(n).startsWith('no'))));if(op)return toca(t,op[1]);ocupada=true;quita();hist.push({r:'u',t});burb(t,'y');gesto();const e=document.createElement('div');e.className='cfe';e.setAttribute('aria-label','Coff está escribiendo');e.innerHTML='<i></i><i></i><i></i>';pone(e);const r=await piensa(t);e.remove();ocupada=false;if(r.f)return r.f();r.q=t;r.p?.length||r.a==='reservar'?dice({...r,o:[['Volver al menú',()=>menu('¿Con qué te ayudo?')]]}):otra(r.t,r)}
+ function abre2(v){coffAb=v;caja.hidden=!v;document.body.classList.toggle('cfa',v);bt.setAttribute('aria-expanded',v);if(v){$('.av2').hidden=true;if(!saludo){saludo=true;const h=lima().h;dice({t:`${h<12&&h>4?'¡Buenos días!':h<19&&h>4?'¡Buenas tardes!':'¡Buenas noches!'} Soy Coff, la tacita de Sosta. Elige una opción y te ayudo.`});menu('¿Qué necesitas?');hist.length=0;log.scrollTop=0}if(!LITE||matchMedia('(hover:hover)').matches)inp.focus()}else bt.focus({preventScroll:true})}
  bt.onclick=()=>{$('span',bt)?.remove();abre2(true)};$('#cfx').onclick=()=>abre2(false);caja.addEventListener('keydown',e=>{if(e.key==='Escape')abre2(false)});
- $('.cfq',caja).onclick=e=>{const b=e.target.closest('button');if(b)manda(b.textContent)};
+ $('.cfq',caja).onclick=e=>{const b=e.target.closest('button');if(b)toca(...FIJOS[b.dataset.f])};
  $('#cff').onsubmit=e=>{e.preventDefault();const t=inp.value;if(ocupada)return;inp.value='';manda(t)};
  new IntersectionObserver(e=>bt.classList.toggle('fu',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'}).observe($('#reservar'));
  const gl=$('span',bt),qg=()=>{if(scrollY>innerHeight*.9){gl.remove();removeEventListener('scroll',qg)}};addEventListener('scroll',qg,{passive:true})}
