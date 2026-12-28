@@ -144,6 +144,32 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--crema)}dialog::bac
 #leg{margin:auto;border-radius:20px;padding:26px;width:min(92vw,440px)}#leg p{margin:10px 0 18px}#leg h2{font-size:32px}
 .av2{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:40;background:var(--verde);color:#fff;border-radius:18px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);animation:sale .35s}.av2 .b{min-height:44px;background:var(--mosta);color:var(--tinta);flex:none;padding:0 16px}@keyframes sale{from{transform:translateY(80px)}}@media(max-width:760px){.av2{bottom:74px;left:12px;right:12px;width:auto;max-width:none;translate:none;justify-content:space-between}}
 </style>
+<!--COFF-->
+<style>
+/* Coff, la tacita del chat */
+.cf{position:fixed;right:max(18px,2vw);bottom:92px;z-index:30;width:76px;height:76px;border:0;border-radius:50%;background:var(--mosta) url(img/coff-0.webp) center 46%/88% no-repeat;box-shadow:0 6px 18px #0d1f1855;transition:transform .2s,opacity .2s}.cf:hover{transform:translateY(-3px)}.cf.fu,.cfa .cf{opacity:0;visibility:hidden}
+.cf span{position:absolute;right:calc(100% + 8px);top:50%;translate:0 -50%;white-space:nowrap;background:var(--crema);color:var(--tinta);font-weight:700;padding:8px 14px;border-radius:16px;box-shadow:0 4px 14px #0d1f1833}
+#coff{position:fixed;right:max(18px,2vw);bottom:22px;z-index:45;width:392px;height:min(620px,calc(100dvh - 100px));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--crema);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px #0d1f1866}#coff:not([hidden]){animation:cfs .28s cubic-bezier(.2,.8,.2,1)}@keyframes cfs{from{transform:translateY(30px);opacity:0}}
+.cfh{display:flex;align-items:center;gap:12px;background:var(--verde);color:var(--crema);padding:10px 12px 10px 14px}.cfh h2{font-size:32px;line-height:1}.cfh p{font-size:15px;line-height:1.3}.cfh>div:nth-child(2){flex:1}.cfh .x{background:#ffffff1f;color:#fff;flex:none}
+.cfc{width:68px;height:68px;flex:none;border-radius:50%;background:var(--mosta) url(img/coff-0.webp) center 46%/88% no-repeat}.cfc.habla{animation:cfh .36s steps(1) infinite}@keyframes cfh{0%{background-image:url(img/coff-2.webp)}50%{background-image:url(img/coff-0.webp)}}.cfc.feliz{background-image:url(img/coff-1.webp)}
+.cfm{overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px}.cfm p{max-width:86%;padding:10px 15px;border-radius:20px;overflow-wrap:anywhere;white-space:pre-line}.cfm .c{align-self:flex-start;background:#f3e4c4;border-bottom-left-radius:6px}.cfm .y{align-self:flex-end;background:var(--verde);color:#fff;border-bottom-right-radius:6px}
+.cfp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:6px 10px 6px 6px}.cfp img{width:60px;height:60px;flex:none;border-radius:14px}.cfp div{flex:1;line-height:1.25}.cfp b{display:block;font-weight:700}.cfp .b{min-height:44px;padding:0 15px;background:var(--verde)}.cfp .b.ya{background:var(--mosta);color:var(--tinta)}
+.cfg{align-self:flex-start;min-height:46px}.cfg.wapp{background:#0f7a43}
+.cfe{align-self:flex-start;display:flex;gap:6px;background:#f3e4c4;border-radius:20px;border-bottom-left-radius:6px;padding:16px 17px}.cfe i{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:cfe 1s infinite}.cfe i:nth-child(2){animation-delay:.15s}.cfe i:nth-child(3){animation-delay:.3s}@keyframes cfe{30%{transform:translateY(-6px)}60%{transform:none}}
+.cfq{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}.cfq button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#f0e0bd;font-weight:500}
+#cff{display:flex;gap:8px;padding:6px 14px 14px}#cff input{flex:1;min-height:50px;border:2px solid var(--verde);border-radius:99px;background:#fff;padding:0 18px;font-size:17px}#cff .b{width:50px;min-height:50px;padding:0;flex:none}#cff svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.cf{width:60px;height:60px;right:10px;bottom:74px}.cf span{display:none}#coff{inset:auto 0 0;width:auto;height:min(88dvh,720px);border-radius:26px 26px 0 0}.cfa .abajo{visibility:hidden}.cfh{padding-block:8px}.cfc{width:58px;height:58px}}
+@media(max-width:760px){body:has(.av2:not([hidden])) .cf{opacity:0;visibility:hidden}}
+@media(max-height:520px){#coff{height:100dvh;border-radius:0;bottom:0}}
+</style>
+<button class="cf" type="button" id="cfb" aria-label="Abrir el chat con Coff" aria-expanded="false"><span>¿Te ayudo a elegir?</span></button>
+<section id="coff" role="dialog" aria-label="Chat con Coff" hidden>
+ <div class="cfh"><div class="cfc" aria-hidden="true"></div><div><h2>Coff</h2><p>Asistente virtual de Sosta</p></div><button class="x" type="button" id="cfx" aria-label="Cerrar el chat">✕</button></div>
+ <div class="cfm" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
+ <div class="cfq"></div>
+ <form id="cff"><input id="cfi" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta"><button class="b" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+</section>
+<!--/COFF-->
 <dialog id="carro" aria-label="Tu pedido"></dialog>
 <dialog id="ficha" aria-label="Producto"></dialog>
 <dialog id="leg"><h2></h2><p></p><form method="dialog"><button class="b">Entendido</button></form></dialog>
@@ -174,7 +200,7 @@ const P=[['c_clasico','co','Combo Clásico','1 americano y 3 rosquitas glaseadas
 const X=Object.fromEntries(P.map(p=>[p.id,p])),JUNTA=[['c_clasico',['americano','rosquitas']],['c_dulce',['capuchino','queque']],['c_desayuno',['cafeleche','mixto','maracuya']]];
 const PAR={ca:'rosquitas',ch:'queque',fr:'empanada',du:'americano',sa:'limonada'};
 const sol=n=>'S/\u00a0'+n,combo=id=>id.startsWith('c_'),foto=id=>`img/p-${id}.webp`,spr=id=>`img/g-${id}.webp`;
-let car={};try{car=JSON.parse(localStorage.sosta||'{}')}catch{}for(const k in car)if(!X[k]||!(car[k]>0))delete car[k];
+let coffAb=false;let car={};try{car=JSON.parse(localStorage.sosta||'{}')}catch{}for(const k in car)if(!X[k]||!(car[k]>0))delete car[k];
 const listo={},carga=id=>combo(id)?Promise.resolve():listo[id]??=new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>r();i.src=spr(id)});
 
 /* ---------- Hora de Lima ---------- */
@@ -237,7 +263,7 @@ let tAv;function aviso(id){const a=$('.av2'),p=X[id],par=!combo(id)&&PAR[p.c],jn
  else if(par&&!car[par]){s.textContent=`¿Le sumas ${X[par].n.toLowerCase()} por ${sol(X[par].p)}?`;b.textContent='Sumar';b.onclick=()=>mas(par,b)}
  else{s.textContent=`${p.n} en tu pedido`;b.textContent='Ver pedido';b.onclick=()=>{a.hidden=true;abre()}}
  a.hidden=false;clearTimeout(tAv);tAv=setTimeout(()=>a.hidden=true,5500)}
-function mas(id,de){car[id]=(car[id]||0)+1;const art=de?.closest?.('article');vuela(id,art?$('.foto',art):de);guarda();if(!$('#carro').open)aviso(id)}
+function mas(id,de){car[id]=(car[id]||0)+1;const art=de?.closest?.('article');vuela(id,art?$('.foto',art):de);guarda();if(!$('#carro').open&&!coffAb)aviso(id)}
 function menos(id){car[id]>1?car[id]--:delete car[id];guarda()}
 function junta([c,i]){i.forEach(k=>car[k]>1?car[k]--:delete car[k]);car[c]=(car[c]||0)+1;guarda()}
 const horas=()=>{const t=lima(),ab=t.h>=ABRE&&t.h<CIERRA;let m=ab?Math.ceil((t.h*60+t.m+15)/15)*15:ABRE*60+15;const r=[];for(;m<=CIERRA*60-15&&r.length<24;m+=15)r.push(hm(m/60|0,m%60));return{r,ab,man:t.h>=CIERRA||!r.length}};
@@ -314,6 +340,65 @@ addEventListener('message',e=>{const f=$('#promos iframe');if(f&&e.source===f.co
   if(!q)return va('Falta elegir la hora.',$('#rh'));if(eleg.size*PZ<p)return va(eleg.size?'Falta una mesa más para que entren todos.':'Falta elegir tu mesa en el plano.',sala);if(!n)return va('Escribe tu nombre.',$('#rn'));if(!/^9\d{8}$/.test(c))return va('Escribe tu celular de 9 dígitos. Empieza con 9.',$('#rc'));
   di();guardaMesa({d,q,p,n,c,m:nom()});lista();o.focus({preventScroll:true});$('#reservar').scrollIntoView({behavior:calm?'auto':'smooth'});abreWa()};
  $('a',o).onclick=()=>$('a',o).href=enlace();$('[data-ya2]',o).onclick=()=>{enviado();eleg.clear();q=0;dias();ms()};$('[data-cam]',o).onclick=()=>{guardaMesa(null);o.hidden=true;f.hidden=false};dias();ms();lista()}
+/*COFF*/
+/* ---------- Coff, la tacita del chat ----------
+   COFF_URL vacío: responde con lo que sabe la página (carta, horario, mesas).
+   Con la dirección del Worker de Cloudflare: responde con inteligencia artificial. */
+const COFF_URL='';
+{const caja=$('#coff'),bt=$('#cfb'),log=$('.cfm',caja),cara=$('.cfc',caja),inp=$('#cfi'),hist=[];let ocupada=false,saludo=false,tc;
+ const SUG=['¿Qué me recomiendas?','Tengo S/ 12','¿Dónde están?','Quiero separar mesa','¿Hacen delivery?'];
+ $('.cfq',caja).innerHTML=SUG.map(t=>`<button type="button">${t}</button>`).join('');
+ const gesto=(c,ms)=>{clearTimeout(tc);cara.classList.remove('habla','feliz');if(c){cara.classList.add(c);if(ms)tc=setTimeout(()=>cara.classList.remove(c),ms)}};
+ const pone=(el)=>{log.append(el);log.scrollTo({top:log.scrollHeight,behavior:calm?'auto':'smooth'});return el},burb=(t,c)=>{const p=document.createElement('p');p.className=c;p.textContent=t;return pone(p)};
+ const ACC={reservar:['Separar mesa','#reservar'],llegar:['Ver cómo llegar','#llegar'],carta:['Ver la carta','#carta'],whatsapp:['Escribir por WhatsApp']};
+ function dice(r){burb(r.t,'c');for(const id of r.p||[]){const x=X[id],d=document.createElement('div');d.className='cfp';d.innerHTML=`<img src="${foto(id)}" alt="" style="background:${CAT[x.c][1]}"><div><b>${x.n}</b>${sol(x.p)}</div><button class="b" type="button" data-mas="${id}" aria-label="Agregar ${x.n}">Agregar</button>`;$('button',d).addEventListener('click',e=>{const b=e.currentTarget;setTimeout(()=>{b.textContent=car[id]>1?`Van ${car[id]}`:'Agregado';b.classList.add('ya');gesto('feliz',1600);if(!$('[data-carro]',log)){const v=document.createElement('button');v.type='button';v.className='b cfg';v.dataset.carro='';v.textContent='Ver mi pedido';v.onclick=()=>abre2(false);pone(v)}},0)});pone(d)}
+  const a=ACC[r.a];if(a){const b=document.createElement('a');b.className='b cfg';b.textContent=a[0];if(a[1]){b.href=a[1];b.onclick=()=>abre2(false)}else{b.classList.add('wapp');b.target='_blank';b.rel='noopener';b.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola, Sosta! Vengo de la página web y tengo una consulta: '+(hist.filter(h=>h.r==='u').at(-1)?.t||''))}`}pone(b)}
+  hist.push({r:'c',t:r.t});gesto('habla',Math.min(2600,500+r.t.length*22))}
+
+ /* respuestas sin internet de por medio */
+ const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim();
+ const CLAVE=[['cafe helado','cafehelado'],['cafe con leche','cafeleche'],['cafe leche','cafeleche'],['rosquitas saladas','saladas'],['combo clasico','c_clasico'],['clasico','c_clasico'],['dulce tarde','c_dulce'],['combo desayuno','c_desayuno'],['para dos','c_dos'],['espres','espresso'],['expres','espresso'],['american','americano'],['capuc','capuchino'],['capucc','capuchino'],['latte','latte'],['mocac','mocaccino'],['moca','mocaccino'],['chocolate caliente','chocolate'],['infusion','infusion'],['manzanilla','infusion'],['hierbaluisa','infusion'],['muna','infusion'],['te','infusion'],['limonada','limonada'],['maracuya','maracuya'],['frap','frappe'],['rosquita','rosquitas'],['dona','rosquitas'],['galleta','galleta'],['alfajor','alfajor'],['queque','queque'],['keke','queque'],['brownie','brownie'],['churro','churros'],['empanad','empanada'],['mixto','mixto'],['sanguch','mixto'],['sandwich','mixto'],['palta','palta'],['tostada','palta']];
+ const halla=q=>{let s=' '+q+' ';const r=[];for(const[k,id]of CLAVE){const i=s.indexOf(' '+k+(k.length<3?' ':''));if(i>=0&&!r.includes(id)){r.push(id);s=s.slice(0,i+1)+s.slice(i+1).replace(/^\S*/,k.includes(' ')?m=>'#':'#')}}return r.slice(0,3)};
+ const elige=a=>a[Math.random()*a.length|0];
+ function sabe(txt){const q=lim(txt),t=lima(),ab=t.h>=ABRE&&t.h<CIERRA,es=r=>r.test(q),ids=halla(q);
+  if(es(/nuez|nuec|frutos secos|mani\b/))return{t:'El brownie lleva nuez, así que evítalo si te hace daño. De los demás productos no puedo asegurarte qué llevan: confírmalo con Sosta antes de pedir.',a:'whatsapp'};
+  if(es(/alerg|celiac|gluten|lactosa|diabet|embaraz|intoleran|vegan|sin azucar/))return{t:'En eso prefiero no adivinar. Yo no puedo asegurarte qué lleva cada producto, así que confírmalo con Sosta antes de pedir.',a:'whatsapp'};
+  if(es(/reclam|queja|mal servicio|pesim|demora/))return{t:'Lamento que hayas pasado un mal momento. Cuéntaselo a Sosta por WhatsApp para que lo resuelvan contigo.',a:'whatsapp'};
+  if(es(/reserv|separ\w* (una |la |mi )?mesa|mesa/))return{t:'Elige cuántos son, el día, la hora y tu mesa en el plano. Queda separada cuando Sosta te confirma por WhatsApp.',a:'reservar'};
+  if(es(/delivery|envio|a domicilio|yape|plin|tarjeta|efectivo|pagar|pago|wifi|wi fi|internet|estaciona|cochera|bano|mascota|perr|factura|trabajo|cumple/))return{t:'Eso no lo tengo confirmado, y no quiero darte un dato equivocado. Pregúntale a Sosta por WhatsApp.',a:'whatsapp'};
+  if(es(/hora|abiert|abren|cierran|cerrad|atienden|domingo|feriado|que dia/))return{t:`Atendemos todos los días, de 8 a. m. a 10 p. m. ${ab?'Ahora mismo estamos abiertos.':'Ahora estamos cerrados, abrimos a las 8 a. m.'}`,a:ab?'llegar':'reservar'};
+  if(es(/donde|direcc|ubica|llegar|queda|mapa|cesar vallejo|ucv/))return{t:'Estamos en la Av. Alfredo Mendiola, Los Olivos, al costado de la Universidad César Vallejo. Busca el letrero verde con la tacita.',a:'llegar'};
+  const n=+(q.match(/(?:s |tengo |con |hasta |menos de |presupuesto de )(\d{1,3})\b/)||q.match(/\b(\d{1,3}) (?:soles|sol|lucas)/)||[])[1];
+  if(n){const c=P.filter(x=>x.p<=n&&(!ids.length||ids.includes(x.id))).sort((a,b)=>combo(b.id)-combo(a.id)||b.p-a.p).slice(0,3);if(c.length)return{t:c.some(x=>combo(x.id))?`Con S/ ${n} te conviene el ${c[0].n}: ${c[0].d}, por S/ ${c[0].p}. También te alcanza para esto:`:`Con S/ ${n} te alcanza para esto:`,p:c.map(x=>x.id)};
+   const m=[...P].sort((a,b)=>a.p-b.p)[0];return{t:`Lo más económico de la carta cuesta S/ ${m.p}. Es ${m.n.toLowerCase()}, ${m.d.toLowerCase()}.`,p:[m.id]}}
+  if(ids.length){const l=ids.map(i=>X[i]);return{t:l.length===1?`${l[0].n}: ${l[0].d.charAt(0).toLowerCase()+l[0].d.slice(1)}. Cuesta S/ ${l[0].p}.`:'Aquí los tienes:',p:ids}}
+  if(es(/combo|promo|oferta|descuento/))return{t:'Tenemos 4 combos. Estos son los favoritos para empezar:',p:['c_clasico','c_dulce','c_desayuno']};
+  if(es(/desayun|manana/))return{t:'Para empezar el día, el Combo Desayuno trae café con leche, mixto y jugo. Si quieres algo más ligero, la tostada con palta.',p:['c_desayuno','palta']};
+  if(es(/pareja|somos dos|dos personas|enamorad|cita|novi/))return{t:'Para compartir, el Combo Para dos: 2 capuchinos, 3 rosquitas, 2 galletas y 2 alfajorcitos.',p:['c_dos']};
+  if(es(/estudi|tarea|examen|amanec|sueno|cansad|despert/))return{t:'Para estudiar, un americano que acompaña sin empalagar y una galleta grande.',p:['americano','galleta']};
+  if(es(/frio|helad|calor|refresc|jugo/))return{t:'Para refrescarte, estas van muy bien:',p:['maracuya','limonada','frappe']};
+  if(es(/salad|hambre|almuerz|comer|lonche/))return{t:'De lo salado, te recomiendo estos:',p:['mixto','empanada','palta']};
+  if(es(/dulce|postre|antoj/))return{t:'Si el antojo es dulce, mira estos:',p:['brownie','queque','rosquitas']};
+  if(es(/barat|economic|poco dinero|misio/))return{t:'Rico y sin gastar mucho:',p:['c_clasico','galleta','infusion']};
+  if(es(/cafe/))return{t:'¿Lo prefieres intenso o cremoso? El americano es suave y largo, y el capuchino lleva espuma y un toque de cacao.',p:['americano','capuchino','mocaccino']};
+  if(es(/recomiend|suger|que tienen|que hay|carta|menu|precio|cuanto|favorit|mejor/))return{t:elige(['Mi consentido es el Combo Clásico: un americano y 3 rosquitas. Si te gusta más dulce, el capuchino con queque.','Yo empezaría por el Combo Clásico. Y si hay antojo, un brownie con nuez.']),p:['c_clasico','c_dulce','brownie'],a:'carta'};
+  if(es(/quien eres|eres (un|una) |robot|persona|humano|tu nombre|como te llamas|\bia\b/))return{t:'Soy Coff, la tacita anfitriona de Sosta. Soy una asistente virtual: te ayudo con la carta, los combos y cómo separar tu mesa.'};
+  if(es(/pedir|pedido|comprar|ordenar/))return{t:'Toca Agregar en lo que te guste y luego envía tu pedido por WhatsApp desde "Tu pedido".',a:'carta'};
+  if(es(/gracias|genial|perfecto|chevere|bacan/))return{t:'¡Con gusto! Aquí estaré, bien calientita, por si necesitas algo más.'};
+  if(es(/^(hola|buen|hey|ola|holi|que tal)/))return{t:'¡Hola! ¿Se te antoja algo dulce, algo salado o solo un buen café?'};
+  if(es(/chau|adios|hasta luego|nos vemos/))return{t:'¡Hasta pronto! Te guardo un cafecito.'};
+  return{t:'Esa no me la sé. Puedo ayudarte con la carta, los precios, el horario y las mesas. Para lo demás, escríbele a Sosta.',a:'whatsapp'}}
+
+ async function piensa(t){if(COFF_URL)try{const c=new AbortController,k=setTimeout(()=>c.abort(),12e3),r=await fetch(COFF_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist.slice(-8)}),signal:c.signal});clearTimeout(k);if(r.ok){const j=await r.json();if(typeof j.texto==='string'&&j.texto.trim())return{t:j.texto.slice(0,600),p:(Array.isArray(j.productos)?j.productos:[]).filter(i=>Object.hasOwn(X,i)).slice(0,3),a:Object.hasOwn(ACC,j.accion)?j.accion:''}}}catch{}
+  await new Promise(r=>setTimeout(r,calm?0:550));return sabe(t)}
+ async function manda(t){t=t.trim();if(!t||ocupada)return;ocupada=true;hist.push({r:'u',t});burb(t,'y');gesto();const e=document.createElement('div');e.className='cfe';e.setAttribute('aria-label','Coff está escribiendo');e.innerHTML='<i></i><i></i><i></i>';pone(e);const r=await piensa(t);e.remove();dice(r);ocupada=false}
+ function abre2(v){coffAb=v;caja.hidden=!v;document.body.classList.toggle('cfa',v);bt.setAttribute('aria-expanded',v);if(v){$('.av2').hidden=true;if(!saludo){saludo=true;const h=lima().h;dice({t:`${h<12&&h>4?'¡Buenos días!':h<19&&h>4?'¡Buenas tardes!':'¡Buenas noches!'} Soy Coff, la tacita de Sosta. ¿Qué se te antoja hoy?`});hist.length=0}if(!LITE||matchMedia('(hover:hover)').matches)inp.focus()}else bt.focus({preventScroll:true})}
+ bt.onclick=()=>{$('span',bt)?.remove();abre2(true)};$('#cfx').onclick=()=>abre2(false);caja.addEventListener('keydown',e=>{if(e.key==='Escape')abre2(false)});
+ $('.cfq',caja).onclick=e=>{const b=e.target.closest('button');if(b)manda(b.textContent)};
+ $('#cff').onsubmit=e=>{e.preventDefault();const t=inp.value;if(ocupada)return;inp.value='';manda(t)};
+ new IntersectionObserver(e=>bt.classList.toggle('fu',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'}).observe($('#reservar'));
+ const gl=$('span',bt),qg=()=>{if(scrollY>innerHeight*.9){gl.remove();removeEventListener('scroll',qg)}};addEventListener('scroll',qg,{passive:true})}
+/*/COFF*/
 carta();guarda();
 }
 </script>
